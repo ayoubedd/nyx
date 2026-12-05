@@ -71,7 +71,30 @@
   outputs =
     { nixpkgs, flake-parts, ... }@inputs:
     let
-      overlay = overlays: { nixpkgs.overlays = overlays; };
+      # Modules every host gets. A host is then just `mkHost "<name>"`, which
+      # adds ./hosts/<name> (its hardware, users and host-only modules).
+      sharedModules = with inputs; [
+        {
+          nixpkgs.overlays = [
+            nix-cachyos-kernel.overlays.pinned
+            (final: _prev: {
+              vm-curator = vm-curator.packages.${final.stdenv.hostPlatform.system}.default;
+            })
+          ];
+        }
+        sops-nix.nixosModules.sops
+        disko.nixosModules.disko
+        lanzaboote.nixosModules.lanzaboote
+        home-manager.nixosModules.home-manager
+        nur.modules.nixos.default
+      ];
+
+      mkHost =
+        name:
+        nixpkgs.lib.nixosSystem {
+          specialArgs = { inherit inputs; };
+          modules = sharedModules ++ [ ./hosts/${name} ];
+        };
     in
     flake-parts.lib.mkFlake { inherit inputs; } {
       systems = [ "x86_64-linux" ];
@@ -79,33 +102,12 @@
         { pkgs, ... }:
         {
           formatter = pkgs.treefmt;
+          packages = import ./packages { inherit pkgs; };
         };
 
       flake = {
         nixosConfigurations = {
-          x1 = nixpkgs.lib.nixosSystem {
-            specialArgs = { inherit inputs; };
-            modules = with inputs; [
-              (overlay [ inputs.nix-cachyos-kernel.overlays.pinned ])
-              (overlay [ (_final: _prev: { vm-curator = inputs.vm-curator.packages.x86_64-linux.default; }) ])
-              nixos-hardware.nixosModules.lenovo-thinkpad-x1-9th-gen
-              sops-nix.nixosModules.sops
-              disko.nixosModules.disko
-              lanzaboote.nixosModules.lanzaboote
-              home-manager.nixosModules.home-manager
-              nur.modules.nixos.default
-              ./modules/nixos
-              ./machines/x1
-            ];
-          };
-          isos = {
-            rescubox = nixpkgs.lib.nixosSystem {
-              modules = [
-                "${nixpkgs}/nixos/modules/installer/cd-dvd/installation-cd-graphical-base.nix"
-                ./misc/nixos/iso/rescubox
-              ];
-            };
-          };
+          x1 = mkHost "x1";
         };
       };
     };

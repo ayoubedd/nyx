@@ -1,4 +1,0 @@
-{ ... }:
-{
-  imports = [ ./ensure-pcr.nix ];
-}

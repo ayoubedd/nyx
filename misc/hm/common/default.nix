@@ -1,6 +1,0 @@
-{ ... }:
-{
-  imports = [
-    ./nix-index.nix
-  ];
-}

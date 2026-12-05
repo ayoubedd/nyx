@@ -40,27 +40,38 @@ just install-nix x1 # does both steps in one
 ## Project Layout
 
 ```
-machines/          Per-machine NixOS configs
-  x1/              ThinkPad X1 Carbon Gen 9
-  kraken/          AMD + NVIDIA desktop
-modules/
-  nixos/           Shared NixOS modules
-  hm/              Shared Home-Manager modules
-misc/              Shared configs
-  nixos/           System-wide options (audio, bluetooth, networking, power)
-  hm/              Desktop configs (Hyprland, terminals, browsers, neovim)
-packages/         Custom packages and overlays
-secrets/           SOPS-encrypted secrets
-assets/            Wallpapers and documentation assets
+flake.nix              Entry point; mkHost "<name>" builds hosts/<name>
+hosts/
+  x1/                  ThinkPad X1 Carbon Gen 9: hardware, disk, power, security, net
+    users.nix          Accounts on this host + their x1-only home bits (kanshi)
+profiles/nixos/        Shared NixOS config a host opts into
+  common/              Base system (nix, networking, audio, bluetooth, sysctl…)
+  apps/                docker, qemu, gns3, thunar, quickshell greeter
+  hardware/            intel.nix
+home/orbit/            orbit's home, the same on every machine
+  cli/                 zsh, nix-index
+  editors/nvim/
+  apps/                browsers, terminals (kitty), media (mpv, imv, zathura)
+  desktop/             theming, fonts, xdg
+    hyprland/          Hyprland (hypr/*.lua), idle, wallpaper, quickshell shell
+packages/              Custom packages (`nix build .#reload-failed-services`)
+secrets/               SOPS-encrypted secrets
+assets/                Wallpapers and documentation assets
 ```
 
 ## Structure
 
-- `flake.nix` is the entry point, exporting both NixOS and Home-Manager configurations.
-- Machine-specific configs live under `machines/<host>/`, importing shared modules from `misc/`.
-- User home configs are in `machines/<host>/users/<user>/`.
-- Secrets are encrypted with SOPS (`sops..yaml`), machine key lives in `machines/<host>/sops.nix`.
-- Dev convenience via `justfile` (`just upp`, `just prep-disk x1`, etc.).
+- A host imports its users; a user's home never knows which machine it's on.
+  Anything tied to hardware (monitors, kanshi, TPM, battery) lives in
+  `hosts/<host>/`, everything else in `home/<user>/`.
+- Adding a machine: create `hosts/<name>/` (with its own `users.nix`) and add
+  `<name> = mkHost "<name>";` to `flake.nix`.
+- hypr Lua, nvim, zsh and quickshell configs are symlinked to this checkout
+  (out of the nix store), so edits apply without a rebuild. The checkout path
+  is `nyx.repo` (default `~/Projects/Code/me/nyx`); new files still need one.
+- Secrets are encrypted with SOPS (`.sops.yaml`); the host's key setup lives in
+  `hosts/<host>/sops.nix`.
+- Dev convenience via `justfile` (`just b`, `just upp`, `just gc`, `just tpm-enroll`…).
 
 ## Credit
 
