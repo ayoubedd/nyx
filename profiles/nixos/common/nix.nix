@@ -21,7 +21,10 @@
         "read-only-local-store"
       ];
 
-      trusted-users = [ "@wheel" ];
+      # No trusted-users beyond the default (root): a trusted user can make
+      # the daemon accept any binary cache or unsigned path, which is root
+      # without the sudo password. A cache a project needs goes in
+      # `substituters` below, or in `trusted-substituters` to let users opt in.
 
       # Binary cache for the CachyOS kernel (nix-cachyos-kernel). The flake's
       # nixConfig only reaches users who accept it; root's `nixos-rebuild`
