@@ -26,7 +26,9 @@
       "kvm"
     ]
     ++ lib.optional config.virtualisation.libvirtd.enable "libvirtd"
-    ++ lib.optional config.virtualisation.docker.enable "docker"
+    # Not in "docker": the group can talk to the rootful daemon's socket,
+    # which is root without the sudo password (docker run -v /:/host ...).
+    # Use `sudo docker`.
     ++ lib.optional config.networking.networkmanager.enable "networkmanager"
     ++ lib.optional config.programs.wireshark.enable "wireshark";
     hashedPasswordFile = config.sops.secrets.orbit_password.path;
