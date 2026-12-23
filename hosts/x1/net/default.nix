@@ -50,8 +50,14 @@
       peers = [
         {
           publicKey = "Vop9YfQn9rwtRaPAc/mxWV+NSXbZCZqlWoVwDoCzT2w=";
+          # "::/0" too: the tunnel carries no IPv6 (the address above is
+          # IPv4 only), but without it IPv6 keeps the network's own default
+          # route and leaves outside the "full" tunnel. With it wg-quick
+          # routes IPv6 into the tunnel, where it goes nowhere, and
+          # applications fall back to IPv4.
           allowedIPs = [
             "0.0.0.0/0"
+            "::/0"
           ];
           endpoint = "casa-vpn.ayoubedd.me:51820";
           persistentKeepalive = 25;
