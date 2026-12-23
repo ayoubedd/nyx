@@ -5,19 +5,19 @@ import Quickshell
 import Quickshell.Bluetooth
 
 // Runs the bt-agent user unit (NoInputNoOutput, see quickshell/default.nix)
-// only while pairing can happen: scanning, visible to other devices, a
-// device mid-pairing, or a pair() requested from the panel (held 2 min).
-// With no agent registered BlueZ rejects pairing, so nothing in range can
-// "Just Works"-pair the rest of the time. Stopped 10 s after it's no longer
-// needed, so a pairing that just finished isn't cut off.
+// only for a pair() requested from the panel: from acquire() until that
+// pairing ends (release()), or 60 s at most. With no agent registered BlueZ
+// rejects pairing, so nothing in range can "Just Works"-pair the rest of
+// the time. A scan, "visible to other devices", or a pairing that another
+// device starts do not start the agent: bt-agent accepts every request
+// while it runs, so its window is kept to the pairing the owner asked for.
 Singleton {
     id: root
 
     readonly property var adapter: Bluetooth.defaultAdapter
-    readonly property bool pairing: (adapter?.devices.values ?? []).some(d => d.pairing)
     property bool held: false
 
-    readonly property bool wanted: (adapter?.enabled ?? false) && ((adapter?.discovering ?? false) || (adapter?.discoverable ?? false) || pairing || held)
+    readonly property bool wanted: (adapter?.enabled ?? false) && held
 
     // Last state requested from systemd (not whether bt-agent has registered).
     property bool running: false
@@ -31,6 +31,12 @@ Singleton {
         const wasRunning = running;
         sync();
         return wasRunning;
+    }
+
+    // Called when the requested pairing succeeded or failed.
+    function release() {
+        holdTimer.stop();
+        held = false;
     }
 
     function sync() {
@@ -57,13 +63,14 @@ Singleton {
 
     Timer {
         id: holdTimer
-        interval: 120000
+        interval: 60000
         onTriggered: root.held = false
     }
 
+    // Short delay, so a pairing that just finished isn't cut off.
     Timer {
         id: stopTimer
-        interval: 10000
+        interval: 2000
         onTriggered: if (!root.wanted) {
             root.running = false;
             Quickshell.execDetached(["systemctl", "--user", "stop", "bt-agent.service"]);

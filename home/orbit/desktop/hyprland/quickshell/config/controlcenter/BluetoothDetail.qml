@@ -14,11 +14,12 @@ import qs.bar
 // blocked and forget, and pairing new devices.
 //
 // Pairing: "Scan" discovers nearby devices (stops after 60 s, or when you
-// leave the view); click one to pair, then it's trusted and connected.
+// leave the view); click one to pair, then it's connected. Trust
+// ("Connect automatically") is a switch in the device's tile.
 // Note: quickshell registers no BlueZ agent; bt-agent (NoInputNoOutput, see
 // quickshell/default.nix) does "Just Works" pairing, so headphones, mice,
 // speakers and controllers are fine; phones just confirm on their side.
-// It only runs while scanning / visible / pairing (services/BluetoothAgent).
+// It only runs for a pairing started here (services/BluetoothAgent).
 ColumnLayout {
     id: root
 
@@ -73,15 +74,18 @@ ColumnLayout {
         }
     }
 
-    // Paired: trust (auto-reconnect) and connect. Done here, not in the row:
-    // on success the device moves to "My devices", destroying that row.
+    // Paired: connect, and let go of the pairing agent. Done here, not in
+    // the row: on success the device moves to "My devices", destroying that
+    // row. The device is not trusted automatically: a nearby row shows only
+    // a name the device chose, so "Connect automatically" stays a switch
+    // the owner turns on in the device's tile.
     onPairedChanged: {
         if (!pendingAddress)
             return;
         const d = paired.find(x => x.address === pendingAddress);
         if (d) {
             pendingAddress = "";
-            d.trusted = true;
+            BluetoothAgent.release();
             d.connect();
         }
     }
@@ -399,8 +403,10 @@ ColumnLayout {
                     function onPairingChanged() {
                         if (!nearbyRow.modelData.pairing && !nearbyRow.modelData.paired) {
                             root.failedAddress = nearbyRow.modelData.address;
-                            if (root.pendingAddress === nearbyRow.modelData.address)
+                            if (root.pendingAddress === nearbyRow.modelData.address) {
                                 root.pendingAddress = "";
+                                BluetoothAgent.release();
+                            }
                             clearFailed.restart();
                         }
                     }

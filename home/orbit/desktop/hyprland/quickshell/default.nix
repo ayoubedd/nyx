@@ -69,9 +69,9 @@ in
   # headphones, speakers, mice; phones just ask to confirm on their side.
   # Not started with the session: while an agent is registered BlueZ keeps
   # the adapter pairable, so anything in range could pair unprompted. The
-  # quickshell BluetoothAgent service starts it only while scanning, visible
-  # or pairing, and stops it after. Bonded + trusted devices reconnect
-  # without an agent.
+  # quickshell BluetoothAgent service starts it only for a pairing requested
+  # from the panel, and stops it when that pairing ends. Bonded + trusted
+  # devices reconnect without an agent.
   systemd.user.services.bt-agent = {
     Unit = {
       Description = "Bluetooth pairing agent (bt-agent, NoInputNoOutput)";
