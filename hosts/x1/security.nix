@@ -139,10 +139,14 @@ in
 
   # Seed the rule file instead of the module's empty `touch` (an empty rule
   # set would block the camera, fingerprint reader and Bluetooth at boot).
+  # This replaces the module's whole preStart, so it must also create the
+  # rule folder: the daemon exits at start when RuleFolder does not exist,
+  # and with no daemon no USB device is blocked.
   systemd.services.usbguard.preStart = lib.mkForce ''
     if [ ! -s /var/lib/usbguard/rules.conf ]; then
       install -D -m 0600 -o root -g root ${usbguardSeedRules} /var/lib/usbguard/rules.conf
     fi
+    install -d -m 0700 -o root -g root ${config.services.usbguard.ruleFolder}
   '';
 
   services.udev.extraRules = ''
