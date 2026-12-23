@@ -333,11 +333,7 @@ let
         darkreader
         ublock-origin
         sponsorblock
-        clearurls
         multi-account-containers
-        # Dev testing only: leave disabled day-to-day; a spoofed UA that
-        # contradicts FPP's normalized values makes you more unique.
-        user-agent-string-switcher
       ];
     };
 
@@ -483,6 +479,13 @@ let
       "wikipedia (en)".metaData.hidden = true;
     };
   };
+
+  # The addon ids of every extension package of every profile.
+  allowedAddonIds = lib.unique (
+    lib.concatMap (
+      name: map (p: p.addonId) config.programs.librewolf.profiles.${name}.extensions.packages
+    ) profileNames
+  );
 in
 {
   programs.librewolf = {
@@ -577,6 +580,19 @@ in
       DontCheckDefaultBrowser = true;
       ManualAppUpdateOnly = true;
       ExtensionUpdate = false;
+      # Only the extensions that Nix installs (the profile lists above, plus
+      # what other modules add to them, such as Stylix's Firefox Color) can
+      # be installed or stay installed. Anything else is blocked, also when
+      # a page or an installer offers it.
+      ExtensionSettings = {
+        "*" = {
+          installation_mode = "blocked";
+          blocked_install_message = "Extensions are managed in home/orbit/apps/browsers/librewolf.nix.";
+        };
+      }
+      // lib.genAttrs allowedAddonIds (_: {
+        installation_mode = "allowed";
+      });
       EnableTrackingProtection = {
         Value = true;
         Fingerprinting = true;

@@ -68,9 +68,7 @@
           darkreader
           ublock-origin
           sponsorblock
-          clearurls
           multi-account-containers
-          user-agent-string-switcher
         ];
       };
 
