@@ -50,9 +50,9 @@ MouseArea {
                 return tag.toLowerCase();
             if (/^<br\s*\/?>$/i.test(tag))
                 return "<br>";
-            const a = /^<a\s+href="(https?:\/\/[^"<>\s]+)"\s*>$/i.exec(tag);
+            const a = /^<a\s+href=(["'])(https?:\/\/[^"'<>\s]+)\1\s*>$/i.exec(tag);
             if (a)
-                return `<a href="${a[1]}">`;
+                return `<a href="${a[2]}">`;
             return tag.replace(/</g, "&lt;").replace(/>/g, "&gt;");
         });
     }

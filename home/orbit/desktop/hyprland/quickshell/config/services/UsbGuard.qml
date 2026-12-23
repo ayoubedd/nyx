@@ -204,7 +204,7 @@ Singleton {
                     [ "$(<"$d/authorized")" = 0 ] || continue
                     # The device chose this string: without its control
                     # characters it cannot add a tab or a line to the output.
-                    vendor=$(tr -d '[:cntrl:]' < "$d/manufacturer" 2>/dev/null)
+                    vendor=$(cat "$d/manufacturer" 2>/dev/null | tr -d '[:cntrl:]')
                     break
                 done
                 printf '%s\\t%s\\n' "$vendor" "$line"
