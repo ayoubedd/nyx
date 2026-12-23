@@ -112,9 +112,16 @@ Singleton {
                 | jq -r 'select(.latitude) | (.latitude|tostring) + " " + (.longitude|tostring) + " " + (.city // "")' 2>/dev/null)
             [ -n "$loc" ] || loc="$1"
             [ -n "$loc" ] || { echo "ERR location"; exit 0; }
-            echo "LOC $loc"
+            # The coordinates come from a web answer and go into a URL: only
+            # plain numbers pass ("[1-9]" or "{a,b}" would make curl send a
+            # range of requests, "&" would add query parameters).
+            set -f
             set -- $loc
-            curl -fsS --max-time 10 "https://api.open-meteo.com/v1/forecast?latitude=$1&longitude=$2&current=temperature_2m,apparent_temperature,weather_code,is_day,relative_humidity_2m,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,weather_code,sunrise,sunset&timezone=auto&forecast_days=4" \
+            num='^-?[0-9]{1,3}(\\.[0-9]{1,12})?$'
+            printf '%s\\n' "$1" | grep -Eq -- "$num" && printf '%s\\n' "$2" | grep -Eq -- "$num" \
+                || { echo "ERR location"; exit 0; }
+            echo "LOC $loc"
+            curl -g -fsS --max-time 10 "https://api.open-meteo.com/v1/forecast?latitude=$1&longitude=$2&current=temperature_2m,apparent_temperature,weather_code,is_day,relative_humidity_2m,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,weather_code,sunrise,sunset&timezone=auto&forecast_days=4" \
                 || echo "ERR forecast"
         `
 
