@@ -38,9 +38,13 @@ luarc:
 prep-disk machine:
   sudo disko --flake '.#{{ machine }}' --mode destroy,format,mount --root-mountpoint /mnt
 
-# Install nixos
+# Install nixos. The cache and key are the ones in profiles/nixos/common/nix.nix:
+# the new system's config is not active yet, and without them the CachyOS
+# kernel is compiled on the spot.
 nix-os-install machine:
-  sudo nixos-install --flake '.#{{ machine }}' --root /mnt
+  sudo nixos-install --flake '.#{{ machine }}' --root /mnt \
+    --option extra-substituters 'https://cache.lantian.pub/lantian' \
+    --option extra-trusted-public-keys 'lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ='
 
 # Format disk and install nixos on target machine
 install-nix machine:

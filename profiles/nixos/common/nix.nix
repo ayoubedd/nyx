@@ -26,9 +26,11 @@
       # without the sudo password. A cache a project needs goes in
       # `substituters` below, or in `trusted-substituters` to let users opt in.
 
-      # Binary cache for the CachyOS kernel (nix-cachyos-kernel). The flake's
-      # nixConfig only reaches users who accept it; root's `nixos-rebuild`
-      # ignores it, which would compile the LTO kernel locally.
+      # Binary cache for the CachyOS kernel (nix-cachyos-kernel); without it
+      # the LTO kernel is compiled locally. Set here, system-wide, and not in
+      # the flake's nixConfig: the daemon ignores that from untrusted users.
+      # A fresh install has no system config yet, so the justfile passes the
+      # same cache to nixos-install.
       substituters = [ "https://cache.lantian.pub/lantian" ];
       trusted-public-keys = [ "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ=" ];
 
