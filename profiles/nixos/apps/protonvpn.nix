@@ -316,7 +316,12 @@ in
         ExecReload = "${nft} -f ${killSwitchRules}";
         ExecStop = "-${nft} delete table inet protonvpn_killswitch";
       };
+      # New rules (a server or option changed): reload, not restart. A
+      # restart runs ExecStop first, which deletes the table, and traffic
+      # could leave outside the tunnel until the unit starts again later in
+      # the switch. ExecReload swaps the table in one nft transaction.
       restartTriggers = [ killSwitchRules ];
+      reloadIfChanged = true;
     };
 
     systemd.services.protonvpn-killswitch-on = {
