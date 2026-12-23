@@ -14,6 +14,12 @@ let
   #   nyx-noise-suppression <mic node.name>
   nyxNoiseSuppression = pkgs.writeShellScriptBin "nyx-noise-suppression" ''
     [ -n "''${1:-}" ] || { echo "usage: nyx-noise-suppression <mic node.name>" >&2; exit 2; }
+    # The name is pasted between quotes into the module arguments below, and
+    # a PipeWire client picks its own node.name: a quote in it would add
+    # keys of its choice (another filter.graph, another plugin path).
+    case "$1" in
+      *[!A-Za-z0-9._:+-]*) echo "nyx-noise-suppression: unexpected characters in node name" >&2; exit 2 ;;
+    esac
     exec ${pkgs.pipewire}/bin/pw-cli -m load-module libpipewire-module-filter-chain "{
       node.description = \"Noise-suppressed mic\"
       media.name = \"Noise-suppressed mic\"
