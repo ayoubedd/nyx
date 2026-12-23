@@ -83,6 +83,9 @@ ColumnLayout {
     // SIGTERM first (lets the app save/quit cleanly); if it's still there
     // a few seconds later the row offers SIGKILL.
     function endProcess(p) {
+        // Only a plain pid: "-1" or "0" would signal every process.
+        if (!/^[1-9]\d*$/.test(String(p.pid)))
+            return;
         const force = (ending[p.pid] ?? 0) > 0 && Date.now() - ending[p.pid] > 3000;
         Quickshell.execDetached(["kill", force ? "-KILL" : "-TERM", String(p.pid)]);
         const e = Object.assign({}, ending);
@@ -252,14 +255,21 @@ ColumnLayout {
 
             # ---- this user's processes (shell builtins only: no fork per pid) ----
             # /proc/<pid>/stat: pid (comm) state ... utime(14) stime(15) ... rss(24)
+            # A process picks its own name (comm), and it can hold ")", "*"
+            # and a newline, which cuts the line short. So: no globbing of
+            # the split fields, and only all-digit fields reach $(( )),
+            # which would run a command hidden in a name like a[$(cmd)].
             for f in /proc/[0-9]*/stat; do
+                set -f
                 [ -O "$f" ] || continue
                 read -r l < "$f" 2>/dev/null || continue
                 pid=\${f#/proc/}; pid=\${pid%/stat}
                 comm=\${l#*\\(}; comm=\${comm%\\)*}
                 set -- \${l##*\\) }
+                case "\${12}:\${13}:\${22}" in *[!0-9:]*|:*|*::*|*:) continue ;; esac
                 echo "proc $pid $(( \${12} + \${13} )) \${22} $comm"
             done
+            set +f
 
             # ---- GPU ----
             if command -v nvidia-smi >/dev/null 2>&1; then
