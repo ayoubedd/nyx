@@ -15,6 +15,8 @@ export CARGO_HOME="$XDG_DATA_HOME/cargo"
 # Deno path
 export DENO_DIR="$XDG_CACHE_HOME/deno"
 
+# Keep PATH entries unique: nested shells re-run this file and re-prepend.
+typeset -U path PATH
 export PATH="$HOME/.local/bin:$HOME/.ghcup/bin:$GOBIN:$CARGO_HOME/bin:${VOLTA_HOME:+$VOLTA_HOME/bin:}$PATH"
 
 # Preferred editor for local and remote sessions

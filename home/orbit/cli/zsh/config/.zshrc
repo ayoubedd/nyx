@@ -15,25 +15,38 @@ done
 plug "reobin/typewritten"
 plug "zsh-users/zsh-autosuggestions"
 plug "zsh-users/zsh-completions"
-plug "zsh-users/zsh-syntax-highlighting"
-plug "arzzen/calc.plugin.zsh"
 plug "jeffreytse/zsh-vi-mode"
 plug "TunaCuma/zsh-vi-man"
 plug "wazum/zsh-directory-dot-expansion"
 plug "hlissner/zsh-autopair"
 plug "kutsan/zsh-system-clipboard"
-
-local comp_dump="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/zcompdump"
+# After every plugin that defines ZLE widgets, per its docs.
+plug "zsh-users/zsh-syntax-highlighting"
+# After syntax-highlighting: that saves and restores all aliases with
+# `alias -L` while loading, which can't print calc's `=` alias and drops it.
+# calc defines no widgets, so it's fine here.
+plug "arzzen/calc.plugin.zsh"
 
 # Foreground Completion Initialization
 autoload -Uz compinit
-if [[ "$comp_dump"(#qNmh-20) ]]; then
-  compinit -C -d "$comp_dump"
-else
-  mkdir -p "$comp_dump:h"
-  compinit -i -d "$comp_dump"
-  touch "$comp_dump"
-fi
+() {
+  local cache=${XDG_CACHE_HOME:-$HOME/.cache}/zsh
+  # One dump per NixOS generation: a rebuild changes the store path, so new
+  # completions are picked up by the next shell, without a timer. After a
+  # `zap update` that adds completions: rm ~/.cache/zsh/zcompdump*
+  typeset -g ZSH_COMPDUMP=$cache/zcompdump-${${:-/nix/var/nix/profiles/system}:A:t}
+  if [[ -s $ZSH_COMPDUMP ]]; then
+    compinit -C -d $ZSH_COMPDUMP
+  else
+    mkdir -p $cache
+    rm -f $cache/zcompdump*(N)    # old generations' dumps (and their .zwc)
+    compinit -i -d $ZSH_COMPDUMP
+  fi
+}
+
+# `zoxide init` (900-startup) registers z's completion only if compdef already
+# exists, and compinit runs after conf.d: register it here.
+(( $+functions[__zoxide_z_complete] )) && compdef __zoxide_z_complete z
 
 # Background Auto-Compilation (Silent, Non-blocking)
 () {
@@ -48,8 +61,13 @@ fi
   # look newer than its source, so zsh would keep loading the stale compiled
   # copy after an edit and zrecompile would never rebuild it.
 
+  # 0. The completion dump (loads ~2x faster compiled)
+  configs=( "$ZSH_COMPDUMP"(N.) )
+  # Cached tool init scripts (conf.d/900-startup.zsh)
+  configs+=( "${XDG_CACHE_HOME:-$HOME/.cache}"/zsh/init/*.zsh(N.) )
+
   # 1. Zap's core engine files
-  configs=( "$ZAP_DIR"/zap.zsh(N) )
+  configs+=( "$ZAP_DIR"/zap.zsh(N) )
   configs+=( "$ZAP_DIR"/functions/*(N.) )
 
   # 2. Lean Plugin Entry Files Only

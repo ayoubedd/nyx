@@ -226,6 +226,38 @@ PanelWindow {
                     }
                 }
 
+                // Proton VPN (ProtonVpn.qml). Icon: on/off (last used
+                // server). Rest: servers, exit IP, kill switch (VpnDetail.qml).
+                Tile {
+                    width: parent.width
+
+                    ControlToggle {
+                        icon: ProtonVpn.connected ? "vpn_lock" : ProtonVpn.killSwitch ? "block" : "vpn_key"
+                        title: "VPN"
+                        subtitle: {
+                            const t = ProtonVpn.target;
+                            const where = t ? `${ProtonVpn.flag(t.country)} ${ProtonVpn.place(t)}` : "";
+                            if (ProtonVpn.reconnecting && ProtonVpn.status !== "connected")
+                                return "Reconnecting…";
+                            switch (ProtonVpn.status) {
+                            case "connected":
+                                if (ProtonVpn.health === "dead")
+                                    return `${where} · no traffic`;
+                                return ProtonVpn.location?.ip ? `${where} · ${ProtonVpn.location.ip}` : where;
+                            case "connecting":
+                                return `Connecting to ${where}…`;
+                            case "disconnecting":
+                                return "Disconnecting…";
+                            }
+                            return ProtonVpn.killSwitch ? "Off · kill switch blocking" : "Off";
+                        }
+                        checked: ProtonVpn.connected || ProtonVpn.status === "connecting"
+                        hasDetail: true
+                        onIconClicked: ProtonVpn.toggle()
+                        onClicked: Notifs.centerDetail = "vpn"
+                    }
+                }
+
                 // Brightness (laptops) + night light (NightLight.qml / hyprsunset).
                 Tile {
                     width: parent.width
@@ -542,17 +574,33 @@ PanelWindow {
                 }
             }
 
-            Loader {
-                id: detailLoader
+            // Scrolls when a page is taller than the screen (e.g. a long VPN
+            // server list); the header stays put.
+            Flickable {
+                id: detailFlick
                 y: detailHeader.implicitHeight + 12
                 width: parent.width
-                // Keep the last page while sliding out.
-                active: !!detailView.page || detailView.visible
-                sourceComponent: detailView.page?.component ?? lastComponent
-                property Component lastComponent: null
-                onSourceComponentChanged: if (sourceComponent)
-                    lastComponent = sourceComponent
+                height: parent.height - y
+                contentWidth: width
+                contentHeight: detailLoader.implicitHeight
+                boundsBehavior: Flickable.StopAtBounds
+                clip: true
+
+                Loader {
+                    id: detailLoader
+                    width: detailFlick.width
+                    // Keep the last page while sliding out.
+                    active: !!detailView.page || detailView.visible
+                    sourceComponent: detailView.page?.component ?? lastComponent
+                    property Component lastComponent: null
+                    onSourceComponentChanged: if (sourceComponent)
+                        lastComponent = sourceComponent
+                }
             }
+
+            // Each page opens at its top.
+            onPageChanged: if (page)
+                detailFlick.contentY = 0
         }
     }
 
@@ -590,8 +638,17 @@ PanelWindow {
             bluetooth: {
                 title: "Bluetooth",
                 component: bluetoothDetail
+            },
+            vpn: {
+                title: "Proton VPN",
+                component: vpnDetail
             }
         })
+
+    Component {
+        id: vpnDetail
+        VpnDetail {}
+    }
 
     Component {
         id: soundDetail

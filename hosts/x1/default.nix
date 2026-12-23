@@ -7,6 +7,7 @@
     ../../profiles/nixos/apps/docker.nix
     ../../profiles/nixos/apps/thunar.nix
     ../../profiles/nixos/apps/quickshell_greeter.nix
+    ../../profiles/nixos/apps/protonvpn.nix
     # Polkit prompts come from quickshell (dialogs/PolkitDialog.qml).
 
     ./hardware.nix

@@ -1,6 +1,14 @@
 { pkgs, ... }:
 {
-  programs.direnv.enable = true;
+  programs.direnv = {
+    enable = true;
+    # Caches `use flake` / `use nix` environments and keeps them from being
+    # garbage-collected. (Already the Home Manager default; pinned here.)
+    nix-direnv.enable = true;
+    # The hook is loaded from the repo's zsh config (conf.d/900-startup.zsh,
+    # cached); Home Manager's generated .zshrc isn't used.
+    enableZshIntegration = false;
+  };
 
   programs.ssh = {
     enable = true;

@@ -117,6 +117,11 @@ Variants {
             PrivacyWidget {
                 id: privacy
             }
+            // Proton VPN: the exit country's flag, only while up (or the
+            // kill switch is blocking).
+            VpnWidget {
+                id: vpn
+            }
             TrayWidget {
                 id: tray
             }
@@ -125,7 +130,7 @@ Variants {
             // while there are status items (tray, privacy, keep-awake,
             // recording) to set apart.
             Item {
-                visible: tray.visible || privacy.visible || caffeine.visible || recording.visible || load.visible || eject.visible
+                visible: tray.visible || privacy.visible || vpn.visible || caffeine.visible || recording.visible || load.visible || eject.visible
                 implicitWidth: 13
                 implicitHeight: 26
 

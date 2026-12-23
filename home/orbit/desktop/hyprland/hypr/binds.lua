@@ -32,12 +32,12 @@ hl.bind(mod .. " + apostrophe", nyx("registers"))
 hl.bind(mod .. " + SHIFT + apostrophe", nyx("registers-store"))
 
 for i = 1, 10 do
-	 local magic_workspaces = { "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine" }
+	local magic_workspaces = { "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine" }
 	local key = i % 10 -- 10 maps to key 0
 	hl.bind(mod .. " + " .. key, hl.dsp.focus({ workspace = i }))
 	hl.bind(mod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
 
-  hl.workspace_rule({ workspace = i, layout = "scrolling" })
+	hl.workspace_rule({ workspace = i, layout = "scrolling" })
 
 	hl.bind("CTRL + SUPER + " .. key, hl.dsp.workspace.toggle_special(magic_workspaces[i]))
 	hl.workspace_rule({ workspace = "special:" .. magic_workspaces[i], layout = "scrolling" })

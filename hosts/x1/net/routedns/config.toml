@@ -78,11 +78,7 @@ resolvers = ["google-dot-1-validated", "google-dot-2-validated"]
 type = "fail-back"
 
 [groups.cloudflare]
-resolvers = [
-  "cloudflare-dot-1-validated",
-  "cloudflare-dot-2-validated",
-  "cloudflare-doh"
-]
+resolvers = ["cloudflare-dot-1-validated", "cloudflare-dot-2-validated", "cloudflare-doh"]
 type = "fail-back"
 
 # ------------ Resolver Grouping ------------
@@ -92,12 +88,7 @@ resolvers = ["cloudflare", "google"]
 type = "fastest"
 
 [groups.main-resolvers]
-resolvers = [
-  "libredns-doh",
-  "applied-privacy-doh",
-  "uncensoreddns-doh",
-  "joindns4-doh"
-]
+resolvers = ["libredns-doh", "applied-privacy-doh", "uncensoreddns-doh", "joindns4-doh"]
 type = "fastest"
 
 # ----------------- Merge ------------------
@@ -144,15 +135,7 @@ blocklist-source = [
   # { format = "domain", source = "https://raw.githubusercontent.com/cbuijs/accomplist/refs/heads/main/malicious-dom/routedns.blocklist.top-n.domain.list", cache-dir = "/var/cache/routedns" },
 ]
 allowlist-format = "domain"
-allowlist = [
-  "vercel.app.",
-  "netlify.app.",
-  "animetosho.org.",
-  "withgoogle.com.",
-  "appspot.com.",
-  "1337x.to.",
-  "thepiratebay.org."
-]
+allowlist = ["vercel.app.", "netlify.app.", "animetosho.org.", "withgoogle.com.", "appspot.com.", "1337x.to.", "thepiratebay.org."]
 
 [groups.cache]
 type = "cache"

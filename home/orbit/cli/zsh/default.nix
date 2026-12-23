@@ -21,7 +21,6 @@
     imagemagickBig
     fzf
     jq
-    direnv
     atool
   ];
 

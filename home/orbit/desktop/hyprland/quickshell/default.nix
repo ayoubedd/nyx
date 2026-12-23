@@ -130,12 +130,13 @@ in
     pkgs.imagemagick
   ];
   xdg.dataFile."nyx/emoji.json".source =
-    pkgs.runCommand "nyx-emoji.json" { nativeBuildInputs = [ pkgs.python3 ]; } ''
-      python3 ${./emoji/build.py} \
-        ${pkgs.unicode-emoji}/share/unicode/emoji/emoji-test.txt \
-        ${pkgs.cldr-annotations}/share/unicode/cldr/common \
-        $out
-    '';
+    pkgs.runCommand "nyx-emoji.json" { nativeBuildInputs = [ pkgs.python3 ]; }
+      ''
+        python3 ${./emoji/build.py} \
+          ${pkgs.unicode-emoji}/share/unicode/emoji/emoji-test.txt \
+          ${pkgs.cldr-annotations}/share/unicode/cldr/common \
+          $out
+      '';
 
   # The bar's Wi-Fi and Bluetooth widgets replace the nm-applet / blueman tray
   # applets. Their packages stay installed (the bar opens nm-connection-editor

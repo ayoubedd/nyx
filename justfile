@@ -58,3 +58,8 @@ tpm-enroll device="/dev/disk/by-partlabel/disk-disk1-root":
 # Create hashed password
 mkpasswd:
   mkpasswd -R 10000 -m sha-512
+
+# Proton VPN: WireGuard .conf files in `dir` -> hosts/x1/net/protonvpn-servers.nix
+# + <dir>/protonvpn-secrets.yaml (paste into `sops secrets/x1.yaml`).
+protonvpn-import dir:
+  scripts/protonvpn-import.sh {{ dir }}

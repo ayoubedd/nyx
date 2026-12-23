@@ -14,6 +14,7 @@ MouseArea {
     // Text after the icon; empty = icon only.
     property string label: ""
     property color labelColor: Theme.foreground
+    property int labelSize: Theme.fontSize - 1
     // Hover text (see Tooltip.qml); empty = none.
     property string tooltip: ""
 
@@ -41,6 +42,8 @@ MouseArea {
         spacing: 3
 
         Item {
+            // No icon (label only, e.g. the VPN flag): no slot, no gap.
+            visible: root.icon !== ""
             anchors.verticalCenter: parent.verticalCenter
             implicitWidth: glyph.implicitWidth
             implicitHeight: glyph.implicitHeight
@@ -66,7 +69,7 @@ MouseArea {
             anchors.verticalCenter: parent.verticalCenter
             text: root.label
             font.family: Theme.font
-            font.pixelSize: Theme.fontSize - 1
+            font.pixelSize: root.labelSize
             font.features: {
                 "tnum": 1
             }
