@@ -22,6 +22,10 @@ alias cat="bat --plain"
 alias grep="grep --color=auto"
 alias mkdir="mkdir -p"
 
+# orbit is not in the docker group (hosts/x1/users.nix): the rootful daemon
+# is reached through sudo, which asks for the YubiKey, a finger or the password.
+alias docker="sudo docker"
+
 alias o="xdg-open"
 alias path='echo -e ${PATH//:/\\n}'
 alias pg="ping 1.0.0.1 -c 5"
