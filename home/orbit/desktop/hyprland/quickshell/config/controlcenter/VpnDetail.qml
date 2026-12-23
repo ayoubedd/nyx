@@ -160,6 +160,7 @@ ColumnLayout {
                 spacing: 1
 
                 Text {
+                    textFormat: Text.PlainText
                     text: root.statusTitle
                     font.family: Theme.font
                     font.pixelSize: Theme.fontSize + 2
@@ -168,6 +169,7 @@ ColumnLayout {
                 }
 
                 Text {
+                    textFormat: Text.PlainText
                     Layout.fillWidth: true
                     text: root.statusDetail
                     elide: Text.ElideRight
@@ -185,6 +187,7 @@ ColumnLayout {
         }
 
         Text {
+            textFormat: Text.PlainText
             visible: ProtonVpn.error !== "" && ProtonVpn.status === "disconnected"
             width: parent.width
             wrapMode: Text.WordWrap
@@ -204,6 +207,7 @@ ColumnLayout {
             width: parent.width
 
             Text {
+                textFormat: Text.PlainText
                 Layout.fillWidth: true
                 text: ProtonVpn.connected ? "Exit" : "Your connection"
                 font.family: Theme.font
@@ -221,6 +225,7 @@ ColumnLayout {
         }
 
         Text {
+            textFormat: Text.PlainText
             visible: !root.loc
             width: parent.width
             wrapMode: Text.WordWrap
@@ -254,6 +259,7 @@ ColumnLayout {
                     implicitHeight: 20
 
                     Text {
+                        textFormat: Text.PlainText
                         anchors.left: parent.left
                         anchors.verticalCenter: parent.verticalCenter
                         text: parent.modelData[0]
@@ -324,6 +330,7 @@ ColumnLayout {
         spacing: 6
 
         Text {
+            textFormat: Text.PlainText
             Layout.fillWidth: true
             text: ProtonVpn.servers.length ? `Servers (${ProtonVpn.servers.length} in ${ProtonVpn.countryGroups.length} countr${ProtonVpn.countryGroups.length === 1 ? "y" : "ies"})` : "Servers"
             elide: Text.ElideRight
@@ -354,6 +361,7 @@ ColumnLayout {
         spacing: 2
 
         Text {
+            textFormat: Text.PlainText
             visible: ProtonVpn.servers.length === 0
             width: parent.width
             wrapMode: Text.WordWrap
@@ -410,6 +418,7 @@ ColumnLayout {
                         spacing: 10
 
                         Text {
+                            textFormat: Text.PlainText
                             text: ProtonVpn.flag(section.cc)
                             font.pixelSize: Theme.fontSize + 4
                         }
@@ -419,6 +428,7 @@ ColumnLayout {
                             spacing: 0
 
                             Text {
+                                textFormat: Text.PlainText
                                 Layout.fillWidth: true
                                 text: section.modelData.name
                                 elide: Text.ElideRight
@@ -429,6 +439,7 @@ ColumnLayout {
                             }
 
                             Text {
+                                textFormat: Text.PlainText
                                 Layout.fillWidth: true
                                 readonly property int n: section.modelData.servers.length
                                 readonly property int best: root.bestPing(section.modelData.servers)
@@ -489,6 +500,7 @@ ColumnLayout {
                             spacing: 8
 
                             Text {
+                                textFormat: Text.PlainText
                                 Layout.fillWidth: true
                                 text: row.modelData.label || row.modelData.name
                                 elide: Text.ElideRight
@@ -499,6 +511,7 @@ ColumnLayout {
                             }
 
                             Text {
+                                textFormat: Text.PlainText
                                 visible: text !== ""
                                 text: row.isPending ? "Connecting…" : row.modelData.city
                                 font.family: Theme.font
@@ -507,6 +520,7 @@ ColumnLayout {
                             }
 
                             Text {
+                                textFormat: Text.PlainText
                                 visible: text !== "" && !row.isPending
                                 text: row.isDead ? "No traffic" : root.pingText(row.modelData.name)
                                 font.family: Theme.font

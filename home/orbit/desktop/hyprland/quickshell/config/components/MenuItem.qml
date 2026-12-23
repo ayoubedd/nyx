@@ -42,6 +42,7 @@ MouseArea {
         }
 
         Text {
+            textFormat: Text.PlainText
             Layout.fillWidth: true
             text: root.label
             elide: Text.ElideRight
@@ -51,6 +52,7 @@ MouseArea {
         }
 
         Text {
+            textFormat: Text.PlainText
             visible: text !== ""
             text: root.detail
             font.family: Theme.font

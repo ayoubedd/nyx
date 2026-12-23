@@ -46,6 +46,7 @@ ColumnLayout {
                 spacing: 1
 
                 Text {
+                    textFormat: Text.PlainText
                     text: NightLight.on ? `On · ${NightLight.temperature}K` : "Off"
                     font.family: Theme.font
                     font.pixelSize: Theme.fontSize + 2
@@ -54,6 +55,7 @@ ColumnLayout {
                 }
 
                 Text {
+                    textFormat: Text.PlainText
                     Layout.fillWidth: true
                     text: NightLight.scheduleText || "No schedule"
                     elide: Text.ElideRight
@@ -191,6 +193,7 @@ ColumnLayout {
                 spacing: 0
 
                 Text {
+                    textFormat: Text.PlainText
                     Layout.fillWidth: true
                     text: choice.label
                     elide: Text.ElideRight
@@ -201,6 +204,7 @@ ColumnLayout {
                 }
 
                 Text {
+                    textFormat: Text.PlainText
                     Layout.fillWidth: true
                     text: choice.detail
                     elide: Text.ElideRight

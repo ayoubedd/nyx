@@ -71,6 +71,7 @@ ColumnLayout {
             spacing: 0
 
             Text {
+                textFormat: Text.PlainText
                 text: Qt.formatDateTime(clock.date, "HH:mm")
                 font.family: Theme.font
                 font.pixelSize: 54
@@ -78,6 +79,7 @@ ColumnLayout {
                 color: Theme.foreground
 
                 Text {
+                    textFormat: Text.PlainText
                     anchors.left: parent.right
                     anchors.leftMargin: 4
                     anchors.baseline: parent.baseline
@@ -89,6 +91,7 @@ ColumnLayout {
             }
 
             Text {
+                textFormat: Text.PlainText
                 text: Qt.formatDateTime(clock.date, "dddd, d MMMM yyyy")
                 font.family: Theme.font
                 font.pixelSize: Theme.fontSize + 1
@@ -131,6 +134,7 @@ ColumnLayout {
                     spacing: 1
 
                     Text {
+                        textFormat: Text.PlainText
                         width: parent.width
                         text: zone.modelData.city
                         elide: Text.ElideRight
@@ -140,6 +144,7 @@ ColumnLayout {
                     }
 
                     Text {
+                        textFormat: Text.PlainText
                         text: zone.time ? Qt.formatDateTime(zone.time, "HH:mm") : "--:--"
                         font.family: Theme.font
                         font.pixelSize: 20
@@ -148,6 +153,7 @@ ColumnLayout {
                     }
 
                     Text {
+                        textFormat: Text.PlainText
                         width: parent.width
                         elide: Text.ElideRight
                         text: {

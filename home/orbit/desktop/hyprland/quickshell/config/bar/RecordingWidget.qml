@@ -52,6 +52,7 @@ MouseArea {
         }
 
         Text {
+            textFormat: Text.PlainText
             anchors.verticalCenter: parent.verticalCenter
             text: Recorder.duration(Recorder.elapsed)
             font.family: Theme.font

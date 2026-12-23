@@ -27,6 +27,7 @@ ColumnLayout {
             }
 
             Text {
+                textFormat: Text.PlainText
                 text: Wallpaper.shuffling ? "Shuffling every 15 minutes" : "Pinned"
                 font.family: Theme.font
                 font.pixelSize: Theme.fontSize - 2

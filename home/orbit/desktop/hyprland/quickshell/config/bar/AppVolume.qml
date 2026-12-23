@@ -95,6 +95,7 @@ RowLayout {
             spacing: 6
 
             Text {
+                textFormat: Text.PlainText
                 text: root.appName
                 font.family: Theme.font
                 font.pixelSize: Theme.fontSize - 1
@@ -103,6 +104,7 @@ RowLayout {
             }
 
             Text {
+                textFormat: Text.PlainText
                 Layout.fillWidth: true
                 visible: root.media !== "" && root.media !== root.appName
                 text: root.media
@@ -118,6 +120,7 @@ RowLayout {
             }
 
             Text {
+                textFormat: Text.PlainText
                 text: root.muted ? "Muted" : `${Math.round(root.volume * 100)}%`
                 font.family: Theme.font
                 font.pixelSize: Theme.fontSize - 2

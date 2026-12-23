@@ -119,6 +119,7 @@ Row {
 
                     // Number only on the focused workspace.
                     Text {
+                        textFormat: Text.PlainText
                         anchors.verticalCenter: parent.verticalCenter
                         visible: cell.focused
                         text: cell.modelData
@@ -156,6 +157,7 @@ Row {
                     }
 
                     Text {
+                        textFormat: Text.PlainText
                         anchors.verticalCenter: parent.verticalCenter
                         visible: cell.apps.length > root.maxIcons
                         text: `+${cell.apps.length - root.maxIcons}`

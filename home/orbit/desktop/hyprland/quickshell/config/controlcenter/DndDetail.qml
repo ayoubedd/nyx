@@ -45,6 +45,7 @@ ColumnLayout {
                 spacing: 1
 
                 Text {
+                    textFormat: Text.PlainText
                     text: Notifs.dnd ? "On" : "Off"
                     font.family: Theme.font
                     font.pixelSize: Theme.fontSize + 2
@@ -53,6 +54,7 @@ ColumnLayout {
                 }
 
                 Text {
+                    textFormat: Text.PlainText
                     Layout.fillWidth: true
                     text: Notifs.dnd ? Notifs.dndReason : Notifs.dndSnoozed ? "Turned off until this period ends" : "Notifications pop up as usual"
                     elide: Text.ElideRight
@@ -170,6 +172,7 @@ ColumnLayout {
                 spacing: 8
 
                 Text {
+                    textFormat: Text.PlainText
                     Layout.fillWidth: true
                     text: ruleRow.r.name ?? ruleRow.modelData
                     elide: Text.ElideRight
@@ -210,6 +213,7 @@ ColumnLayout {
 
                         Text {
                             id: segText
+                            textFormat: Text.PlainText
                             anchors.centerIn: parent
                             text: seg.modelData.label
                             font.family: Theme.font

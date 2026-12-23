@@ -23,6 +23,7 @@ MouseArea {
 
     Text {
         id: label
+        textFormat: Text.PlainText
         visible: !root.icon
         anchors.centerIn: parent
         text: root.text

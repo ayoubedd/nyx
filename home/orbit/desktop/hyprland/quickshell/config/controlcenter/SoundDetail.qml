@@ -265,6 +265,7 @@ ColumnLayout {
             }
 
             Text {
+                textFormat: Text.PlainText
                 Layout.fillWidth: true
                 text: Audio.deviceName(dev.node)
                 elide: Text.ElideRight
@@ -299,6 +300,7 @@ ColumnLayout {
         opacity: enabled ? 1 : 0.4
 
         Text {
+            textFormat: Text.PlainText
             Layout.preferredWidth: 58
             text: lr.label
             font.family: Theme.font
@@ -336,6 +338,7 @@ ColumnLayout {
         }
 
         Text {
+            textFormat: Text.PlainText
             Layout.preferredWidth: 40
             horizontalAlignment: Text.AlignRight
             text: lr.muted ? "Muted" : `${Math.round(lr.volume * 100)}%`
@@ -394,6 +397,7 @@ ColumnLayout {
         }
 
         Text {
+            textFormat: Text.PlainText
             Layout.preferredWidth: 150
             text: meter.label
             elide: Text.ElideRight

@@ -28,13 +28,43 @@ MouseArea {
     readonly property bool critical: notification.urgency === NotificationUrgency.Critical
     readonly property var defaultAction: notification.actions.find(a => a.identifier === "default") ?? null
     readonly property var buttons: notification.actions.filter(a => a.identifier !== "default")
+    // An image or icon the app named: only a local file, an image:// provider
+    // (inline image data, themed icons) or an icon name. Any other URL
+    // (http, smb, ...) would make the shell fetch what the app chose.
+    function localImage(s) {
+        const v = String(s ?? "");
+        if (v.startsWith("/"))
+            return `file://${v}`;
+        if (/^(file|image):\/\//i.test(v))
+            return v;
+        return v === "" || v.includes(":") ? "" : Quickshell.iconPath(v, true);
+    }
+
+    // Body markup the card keeps: <b> <i> <u> <br> and <a href="http(s)://">.
+    // Every other tag, and any stray "<" or ">", is shown as text. StyledText
+    // would fetch the URL of an <img>, and a filter that only deletes <img>
+    // tags can be rebuilt by nesting one inside another.
+    function safeBody(body) {
+        return String(body ?? "").replace(/<[^<>]*>|[<>]/g, tag => {
+            if (/^<\/?(b|i|u)>$/i.test(tag) || /^<\/a>$/i.test(tag))
+                return tag.toLowerCase();
+            if (/^<br\s*\/?>$/i.test(tag))
+                return "<br>";
+            const a = /^<a\s+href="(https?:\/\/[^"<>\s]+)"\s*>$/i.exec(tag);
+            if (a)
+                return `<a href="${a[1]}">`;
+            return tag.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        });
+    }
+
     readonly property string iconSource: {
         const n = notification;
-        if (n.image)
-            return n.image;
-        const i = n.appIcon;
-        if (i)
-            return i.startsWith("/") ? `file://${i}` : i.includes("://") ? i : Quickshell.iconPath(i, true);
+        const image = localImage(n.image);
+        if (image)
+            return image;
+        const icon = localImage(n.appIcon);
+        if (icon)
+            return icon;
         return n.desktopEntry ? Quickshell.iconPath(n.desktopEntry, true) : "";
     }
 
@@ -245,6 +275,7 @@ MouseArea {
                     Layout.fillWidth: true
 
                     Text {
+                        textFormat: Text.PlainText
                         Layout.fillWidth: true
                         text: root.notification.appName || "Notification"
                         elide: Text.ElideRight
@@ -264,6 +295,7 @@ MouseArea {
 
                         Text {
                             id: timeText
+                            textFormat: Text.PlainText
                             anchors.right: parent.right
                             anchors.verticalCenter: parent.verticalCenter
                             text: Notifs.timeAgo(root.notification)
@@ -329,9 +361,9 @@ MouseArea {
                 Text {
                     Layout.fillWidth: true
                     visible: text !== ""
-                    // Body markup (<b>, <i>, <a>) is kept, but <img> is dropped:
-                    // StyledText would fetch any URL an app puts in it.
-                    text: root.notification.body.replace(/<img\b[^>]*>/gi, "")
+                    // Body markup (<b>, <i>, <a>) is kept, everything else is
+                    // shown as text (safeBody).
+                    text: root.safeBody(root.notification.body)
                     textFormat: Text.StyledText
                     wrapMode: Text.Wrap
                     maximumLineCount: root.popup ? 3 : 5
@@ -377,6 +409,7 @@ MouseArea {
 
                             Text {
                                 id: label
+                                textFormat: Text.PlainText
                                 anchors.centerIn: parent
                                 text: modelData.text
                                 font.family: Theme.font
@@ -395,6 +428,7 @@ MouseArea {
                     spacing: 6
 
                     Text {
+                        textFormat: Text.PlainText
                         Layout.fillWidth: true
                         text: root.rule === "silent" ? `${root.appName}: center only (no popups)` : root.rule === "mute" ? `${root.appName}: muted` : `Notifications from ${root.appName}`
                         elide: Text.ElideRight
@@ -466,6 +500,7 @@ MouseArea {
             }
 
             Text {
+                textFormat: Text.PlainText
                 anchors.verticalCenter: parent.verticalCenter
                 text: opt.text
                 font.family: Theme.font

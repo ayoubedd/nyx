@@ -200,6 +200,7 @@ ColumnLayout {
                     implicitHeight: 20
 
                     Text {
+                        textFormat: Text.PlainText
                         anchors.left: parent.left
                         anchors.verticalCenter: parent.verticalCenter
                         text: parent.modelData[0]
@@ -209,6 +210,7 @@ ColumnLayout {
                     }
 
                     Text {
+                        textFormat: Text.PlainText
                         anchors.right: parent.right
                         anchors.verticalCenter: parent.verticalCenter
                         width: Math.min(implicitWidth, parent.width - 110)
@@ -229,6 +231,7 @@ ColumnLayout {
 
     // ---- saved networks ----
     Text {
+        textFormat: Text.PlainText
         visible: root.saved.length > 0
         Layout.leftMargin: 4
         text: `Saved networks (${root.saved.length})`
@@ -257,6 +260,7 @@ ColumnLayout {
                     spacing: 0
 
                     Text {
+                        textFormat: Text.PlainText
                         Layout.fillWidth: true
                         text: savedRow.modelData.name
                         elide: Text.ElideRight
@@ -267,6 +271,7 @@ ColumnLayout {
                     }
 
                     Text {
+                        textFormat: Text.PlainText
                         text: savedRow.modelData.active ? "Connected" : savedRow.modelData.autoconnect ? "Connects automatically" : "Manual"
                         font.family: Theme.font
                         font.pixelSize: Theme.fontSize - 3
@@ -409,6 +414,7 @@ ColumnLayout {
             clip: true
 
             Text {
+                textFormat: Text.PlainText
                 visible: !input.text
                 anchors.verticalCenter: parent.verticalCenter
                 text: field.placeholder

@@ -7,6 +7,7 @@ import QtQuick
 // when selected/active looked like a different icon. Selection and on/off
 // states show through colour and backgrounds instead.
 Text {
+    textFormat: Text.PlainText
     property string name
     property bool filled: false // kept for compatibility; no effect
     property int size: Theme.iconSize

@@ -132,6 +132,7 @@ Column {
                 spacing: 0
 
                 Text {
+                    textFormat: Text.PlainText
                     Layout.fillWidth: true
                     text: root.network?.name ?? ""
                     elide: Text.ElideRight
@@ -142,6 +143,7 @@ Column {
                 }
 
                 Text {
+                    textFormat: Text.PlainText
                     Layout.fillWidth: true
                     text: root.busy ? "Connecting…" : root.error ? root.error : [root.known ? "Saved" : "", root.securityName(root.network?.security)].filter(s => s).join(" · ")
                     elide: Text.ElideRight

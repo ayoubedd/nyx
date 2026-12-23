@@ -1006,6 +1006,7 @@ Scope {
                                 }
 
                                 Text {
+                                    textFormat: Text.PlainText
                                     visible: root.mode !== "search"
                                     anchors.verticalCenter: parent.verticalCenter
                                     text: root.modeInfo.label
@@ -1031,6 +1032,7 @@ Scope {
                             focus: true
 
                             Text {
+                                textFormat: Text.PlainText
                                 visible: !input.text
                                 anchors.verticalCenter: parent.verticalCenter
                                 text: root.modeInfo.placeholder
@@ -1099,6 +1101,7 @@ Scope {
                         }
 
                         Text {
+                            textFormat: Text.PlainText
                             visible: root.mode === "clipboard" && Clipboard.entries.length > 0
                             text: `${Clipboard.entries.length} items`
                             font.family: Theme.font
@@ -1204,6 +1207,7 @@ Scope {
                         }
 
                         Text {
+                            textFormat: Text.PlainText
                             visible: root.emptyText !== ""
                             anchors.centerIn: parent
                             width: parent.width - 80
@@ -1274,6 +1278,7 @@ Scope {
                                             }
 
                                             Text {
+                                                textFormat: Text.PlainText
                                                 Layout.fillWidth: true
                                                 text: actionRow.confirming ? `${actionRow.modelData.label}?` : actionRow.modelData.label
                                                 elide: Text.ElideRight
@@ -1283,6 +1288,7 @@ Scope {
                                             }
 
                                             Text {
+                                                textFormat: Text.PlainText
                                                 text: actionRow.confirming ? "↵ again to confirm" : actionRow.index === 0 ? "↵" : actionRow.index === 1 ? "Ctrl ↵" : actionRow.modelData.remove ? "Shift Del" : ""
                                                 font.family: Theme.font
                                                 font.pixelSize: Theme.fontSize - 3
@@ -1344,6 +1350,7 @@ Scope {
                                     }
 
                                     Text {
+                                        textFormat: Text.PlainText
                                         anchors.verticalCenter: parent.verticalCenter
                                         text: tab.modelData.label
                                         font.family: Theme.font
@@ -1393,6 +1400,7 @@ Scope {
         spacing: 6
 
         Text {
+            textFormat: Text.PlainText
             anchors.verticalCenter: parent.verticalCenter
             text: parent.label
             font.family: Theme.font
@@ -1409,6 +1417,7 @@ Scope {
 
             Text {
                 id: keyText
+                textFormat: Text.PlainText
                 anchors.centerIn: parent
                 text: parent.parent.keys
                 font.family: Theme.font

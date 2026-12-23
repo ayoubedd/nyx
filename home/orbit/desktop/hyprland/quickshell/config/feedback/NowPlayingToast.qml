@@ -129,7 +129,7 @@ Scope {
                         Image {
                             id: art
                             anchors.fill: parent
-                            source: root.player?.trackArtUrl ?? ""
+                            source: Media.artUrl(root.player?.trackArtUrl)
                             fillMode: Image.PreserveAspectCrop
                             asynchronous: true
                             sourceSize.width: 112
@@ -150,6 +150,7 @@ Scope {
                         spacing: 1
 
                         Text {
+                            textFormat: Text.PlainText
                             Layout.fillWidth: true
                             text: `Now playing · ${root.player?.identity ?? ""}`
                             elide: Text.ElideRight
@@ -159,6 +160,7 @@ Scope {
                         }
 
                         Text {
+                            textFormat: Text.PlainText
                             Layout.fillWidth: true
                             text: root.player?.trackTitle ?? ""
                             elide: Text.ElideRight
@@ -169,6 +171,7 @@ Scope {
                         }
 
                         Text {
+                            textFormat: Text.PlainText
                             Layout.fillWidth: true
                             visible: text !== ""
                             text: [root.player?.trackArtist, root.player?.trackAlbum].filter(s => !!s).join(" — ")

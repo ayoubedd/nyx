@@ -41,6 +41,7 @@ MouseArea {
 
     // Section header.
     Text {
+        textFormat: Text.PlainText
         visible: root.isHeader
         anchors.left: parent.left
         anchors.leftMargin: 10
@@ -74,6 +75,7 @@ MouseArea {
             }
 
             Text {
+                textFormat: Text.PlainText
                 visible: !!root.item.emoji
                 anchors.centerIn: parent
                 text: root.item.emoji ?? ""
@@ -156,6 +158,7 @@ MouseArea {
         }
 
         Text {
+            textFormat: Text.PlainText
             text: root.selected && root.notice ? root.notice : root.item.accessory ?? ""
             font.family: Theme.font
             font.pixelSize: Theme.fontSize - 3

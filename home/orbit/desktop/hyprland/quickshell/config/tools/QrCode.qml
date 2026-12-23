@@ -174,6 +174,7 @@ Scope {
                         Layout.fillWidth: true
 
                         Text {
+                            textFormat: Text.PlainText
                             Layout.fillWidth: true
                             text: root.error ? "No QR code" : "Scan with your phone"
                             font.family: Theme.font

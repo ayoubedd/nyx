@@ -71,6 +71,7 @@ MouseArea {
             spacing: 0
 
             Text {
+                textFormat: Text.PlainText
                 Layout.fillWidth: true
                 text: root.device.network?.name || root.device.name
                 elide: Text.ElideRight
@@ -81,6 +82,7 @@ MouseArea {
             }
 
             Text {
+                textFormat: Text.PlainText
                 Layout.fillWidth: true
                 text: root.busy ? (root.device.connected ? "Disconnecting…" : "Connecting…") : root.device.connected ? ["Connected", root.speed(root.device.linkSpeed)].filter(s => s).join(" · ") : root.device.hasLink ? "Not connected" : "Cable unplugged"
                 elide: Text.ElideRight

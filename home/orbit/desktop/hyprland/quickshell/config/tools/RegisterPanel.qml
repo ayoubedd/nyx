@@ -215,6 +215,7 @@ Scope {
                             spacing: 0
 
                             Text {
+                                textFormat: Text.PlainText
                                 text: root.storeMode ? "Store clipboard in register…" : "Registers"
                                 font.family: Theme.font
                                 font.pixelSize: Theme.fontSize + 1
@@ -223,6 +224,7 @@ Scope {
                             }
 
                             Text {
+                                textFormat: Text.PlainText
                                 Layout.fillWidth: true
                                 text: Registers.lastError || (root.storeMode ? "Press a letter to store the current clipboard there · Esc cancel" : "a–z put on clipboard · Shift+a–z store clipboard · Ctrl+a–z clear · Esc close")
                                 elide: Text.ElideRight
@@ -274,6 +276,7 @@ Scope {
 
                     // Free letters, compact.
                     Text {
+                        textFormat: Text.PlainText
                         visible: Registers.filled.length > 0 && root.empty.length > 0
                         Layout.fillWidth: true
                         wrapMode: Text.WordWrap
@@ -357,6 +360,7 @@ Scope {
                 color: Theme.surfaceHigh
 
                 Text {
+                    textFormat: Text.PlainText
                     anchors.centerIn: parent
                     text: row.key
                     font.family: "monospace"

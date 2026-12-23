@@ -328,6 +328,7 @@ PanelWindow {
                                 }
 
                                 Text {
+                                    textFormat: Text.PlainText
                                     anchors.verticalCenter: parent.verticalCenter
                                     text: NightLight.on ? `Night Light · ${NightLight.temperature}K` : "Night Light"
                                     font.family: Theme.font
@@ -564,6 +565,7 @@ PanelWindow {
                 }
 
                 Text {
+                    textFormat: Text.PlainText
                     Layout.fillWidth: true
                     text: detailView.page?.title ?? ""
                     elide: Text.ElideRight

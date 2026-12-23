@@ -25,6 +25,7 @@ RowLayout {
     spacing: 8
 
     Text {
+        textFormat: Text.PlainText
         Layout.fillWidth: true
         Layout.leftMargin: 30
         text: root.label
@@ -39,6 +40,7 @@ RowLayout {
     }
 
     Text {
+        textFormat: Text.PlainText
         Layout.preferredWidth: 52
         horizontalAlignment: Text.AlignHCenter
         text: root.clockText(root.minutes)

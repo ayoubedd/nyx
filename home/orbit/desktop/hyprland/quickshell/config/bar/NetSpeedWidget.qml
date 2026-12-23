@@ -57,6 +57,7 @@ MouseArea {
                 }
 
                 Text {
+                    textFormat: Text.PlainText
                     width: Math.ceil(metrics.advanceWidth)
                     horizontalAlignment: Text.AlignRight
                     text: NetSpeed.short(parent.modelData.value)

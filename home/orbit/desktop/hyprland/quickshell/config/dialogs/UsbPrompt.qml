@@ -161,6 +161,7 @@ PanelWindow {
 
                                 Text {
                                     id: chipText
+                                    textFormat: Text.PlainText
                                     anchors.centerIn: parent
                                     text: parent.modelData
                                     font.family: Theme.font
@@ -195,6 +196,7 @@ PanelWindow {
                             }
 
                             Text {
+                                textFormat: Text.PlainText
                                 Layout.fillWidth: true
                                 wrapMode: Text.WordWrap
                                 text: card.dev.suspicious ? "This device can type and is also storage/network. That's how \"BadUSB\" sticks disguise themselves to type commands. Keep it blocked unless you know exactly what it is." : "This device can type keystrokes. Only allow it if you just plugged in a keyboard, mouse receiver or security key."
@@ -254,6 +256,7 @@ PanelWindow {
 
         Text {
             id: label
+            textFormat: Text.PlainText
             anchors.centerIn: parent
             text: button.text
             font.family: Theme.font

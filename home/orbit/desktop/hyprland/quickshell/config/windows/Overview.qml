@@ -584,6 +584,7 @@ Scope {
 
                         // Workspace number (dot = current).
                         Text {
+                            textFormat: Text.PlainText
                             x: 2
                             text: tile.current ? `${tile.wsId}  •` : tile.wsId
                             font.family: Theme.font
@@ -991,6 +992,7 @@ Scope {
                     onClicked: root.goWorkspace(wsId)
 
                     Text {
+                        textFormat: Text.PlainText
                         x: 2
                         text: `${newTile.wsId}`
                         font.family: Theme.font
@@ -1020,6 +1022,7 @@ Scope {
                             }
 
                             Text {
+                                textFormat: Text.PlainText
                                 anchors.horizontalCenter: parent.horizontalCenter
                                 text: dragGhost.visible || tileGhost.visible ? "Move to new workspace" : "New workspace"
                                 font.family: Theme.font
@@ -1240,6 +1243,7 @@ Scope {
                     }
 
                     Text {
+                        textFormat: Text.PlainText
                         anchors.verticalCenter: parent.verticalCenter
                         text: root.query || "Type to search windows · Tab to cycle · Enter to focus"
                         font.family: Theme.font
@@ -1248,6 +1252,7 @@ Scope {
                     }
 
                     Text {
+                        textFormat: Text.PlainText
                         anchors.verticalCenter: parent.verticalCenter
                         visible: root.query !== ""
                         text: root.matchingWindows.length === 1 ? "1 match" : `${root.matchingWindows.length} matches`

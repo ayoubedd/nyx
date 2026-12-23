@@ -113,6 +113,7 @@ ColumnLayout {
                     }
 
                     Text {
+                        textFormat: Text.PlainText
                         anchors.verticalCenter: parent.verticalCenter
                         text: seg.modelData.label
                         font.family: Theme.font
@@ -179,6 +180,7 @@ ColumnLayout {
                     spacing: 2
 
                     Text {
+                        textFormat: Text.PlainText
                         anchors.horizontalCenter: parent.horizontalCenter
                         text: root.timeText
                         font.family: Theme.font
@@ -191,6 +193,7 @@ ColumnLayout {
                     }
 
                     Text {
+                        textFormat: Text.PlainText
                         anchors.horizontalCenter: parent.horizontalCenter
                         text: root.subText
                         font.family: Theme.font
@@ -334,6 +337,7 @@ ColumnLayout {
                         height: 26
 
                         Text {
+                            textFormat: Text.PlainText
                             Layout.fillWidth: true
                             text: `Lap ${Timers.laps.length - index}`
                             font.family: Theme.font
@@ -343,6 +347,7 @@ ColumnLayout {
 
                         // Split time (since the previous lap).
                         Text {
+                            textFormat: Text.PlainText
                             text: `+${Timers.clock(modelData - (Timers.laps[index + 1] ?? 0))}`
                             font.family: Theme.font
                             font.pixelSize: Theme.fontSize - 2
@@ -353,6 +358,7 @@ ColumnLayout {
                         }
 
                         Text {
+                            textFormat: Text.PlainText
                             Layout.preferredWidth: 70
                             horizontalAlignment: Text.AlignRight
                             text: Timers.clock(modelData)
@@ -499,6 +505,7 @@ ColumnLayout {
 
         Text {
             id: chipText
+            textFormat: Text.PlainText
             anchors.centerIn: parent
             text: chip.text
             font.family: Theme.font
@@ -525,6 +532,7 @@ ColumnLayout {
         opacity: enabled ? 1 : 0.5
 
         Text {
+            textFormat: Text.PlainText
             Layout.fillWidth: true
             text: mr.label
             elide: Text.ElideRight
@@ -539,6 +547,7 @@ ColumnLayout {
         }
 
         Text {
+            textFormat: Text.PlainText
             Layout.preferredWidth: 56
             horizontalAlignment: Text.AlignHCenter
             text: mr.unit ? `${mr.value} ${mr.unit}` : String(mr.value)

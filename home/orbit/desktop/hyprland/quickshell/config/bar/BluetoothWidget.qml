@@ -94,6 +94,7 @@ BarButton {
             }
 
             Text {
+                textFormat: Text.PlainText
                 visible: !root.btOn
                 text: !root.adapter ? "No Bluetooth adapter" : "Bluetooth is off"
                 font.family: Theme.font
@@ -102,6 +103,7 @@ BarButton {
             }
 
             Text {
+                textFormat: Text.PlainText
                 visible: root.btOn
                 text: root.paired.length ? "My devices" : "No known devices yet. Pair one in Bluetooth settings."
                 width: parent.width

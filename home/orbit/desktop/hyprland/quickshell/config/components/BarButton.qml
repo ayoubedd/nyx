@@ -65,6 +65,7 @@ MouseArea {
         }
 
         Text {
+            textFormat: Text.PlainText
             visible: root.label !== ""
             anchors.verticalCenter: parent.verticalCenter
             text: root.label

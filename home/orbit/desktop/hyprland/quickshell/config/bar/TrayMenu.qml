@@ -78,6 +78,7 @@ Dropdown {
 
             Text {
                 id: headerText
+                textFormat: Text.PlainText
                 Layout.fillWidth: true
                 text: root.stack.length > 0 ? root.label(root.stack[root.stack.length - 1].text) : root.title
                 elide: Text.ElideRight
@@ -182,6 +183,7 @@ Dropdown {
                         }
 
                         Text {
+                            textFormat: Text.PlainText
                             Layout.fillWidth: true
                             text: root.label(entry.menuEntry.text)
                             elide: Text.ElideRight

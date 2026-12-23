@@ -74,6 +74,7 @@ ColumnLayout {
                 spacing: 1
 
                 Text {
+                    textFormat: Text.PlainText
                     text: Caffeine.active ? "On" : "Off"
                     font.family: Theme.font
                     font.pixelSize: Theme.fontSize + 2
@@ -82,6 +83,7 @@ ColumnLayout {
                 }
 
                 Text {
+                    textFormat: Text.PlainText
                     Layout.fillWidth: true
                     text: Caffeine.active ? Caffeine.remainingText : Caffeine.autoActive ? `On automatically · ${Caffeine.autoReason || "ending soon"}` : "Dims, locks and sleeps when idle"
                     elide: Text.ElideRight
@@ -158,6 +160,7 @@ ColumnLayout {
                     }
 
                     Text {
+                        textFormat: Text.PlainText
                         Layout.fillWidth: true
                         text: option.modelData.label
                         font.family: Theme.font
@@ -168,6 +171,7 @@ ColumnLayout {
 
                     // Time left on the running choice.
                     Text {
+                        textFormat: Text.PlainText
                         visible: option.selected && Caffeine.until > 0
                         text: Caffeine.remainingText
                         font.family: Theme.font

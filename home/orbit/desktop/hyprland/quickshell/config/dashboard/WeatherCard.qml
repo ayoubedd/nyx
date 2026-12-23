@@ -30,6 +30,7 @@ Rectangle {
         }
 
         Text {
+            textFormat: Text.PlainText
             anchors.verticalCenter: parent.verticalCenter
             text: Weather.error || "Loading weather…"
             font.family: Theme.font
@@ -57,6 +58,7 @@ Rectangle {
             }
 
             Text {
+                textFormat: Text.PlainText
                 text: root.deg(Weather.temperature)
                 font.family: Theme.font
                 font.pixelSize: 28
@@ -68,6 +70,7 @@ Rectangle {
                 Layout.fillWidth: true
 
                 Text {
+                    textFormat: Text.PlainText
                     width: parent.width
                     elide: Text.ElideRight
                     text: `${Weather.condition} · feels ${root.deg(Weather.feelsLike)}`
@@ -78,6 +81,7 @@ Rectangle {
                 }
 
                 Text {
+                    textFormat: Text.PlainText
                     width: parent.width
                     elide: Text.ElideRight
                     text: {
@@ -106,6 +110,7 @@ Rectangle {
                     spacing: 4
 
                     Text {
+                        textFormat: Text.PlainText
                         anchors.verticalCenter: parent.verticalCenter
                         text: Qt.formatDate(modelData.date, "ddd")
                         font.family: Theme.font
@@ -122,6 +127,7 @@ Rectangle {
                     }
 
                     Text {
+                        textFormat: Text.PlainText
                         anchors.verticalCenter: parent.verticalCenter
                         text: `${root.deg(modelData.max)}/${root.deg(modelData.min)}`
                         font.family: Theme.font

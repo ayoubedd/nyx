@@ -39,6 +39,7 @@ MouseArea {
         }
 
         Text {
+            textFormat: Text.PlainText
             anchors.horizontalCenter: parent.horizontalCenter
             text: root.label
             font.family: Theme.font

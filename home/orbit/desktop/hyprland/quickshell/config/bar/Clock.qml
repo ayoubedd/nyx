@@ -51,6 +51,7 @@ MouseArea {
         spacing: 8
 
         Text {
+            textFormat: Text.PlainText
             anchors.verticalCenter: parent.verticalCenter
             text: Qt.formatDateTime(clock.date, "ddd d MMM")
             font.family: Theme.font
@@ -59,6 +60,7 @@ MouseArea {
         }
 
         Text {
+            textFormat: Text.PlainText
             anchors.verticalCenter: parent.verticalCenter
             text: Qt.formatDateTime(clock.date, "HH:mm")
             font.family: Theme.font

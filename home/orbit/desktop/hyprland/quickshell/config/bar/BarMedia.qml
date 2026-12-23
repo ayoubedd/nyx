@@ -81,7 +81,7 @@ Item {
                         Image {
                             id: art
                             anchors.fill: parent
-                            source: root.player?.trackArtUrl ?? ""
+                            source: Media.artUrl(root.player?.trackArtUrl)
                             fillMode: Image.PreserveAspectCrop
                             asynchronous: true
                             sourceSize.width: 36
@@ -98,6 +98,7 @@ Item {
                     }
 
                     Text {
+                        textFormat: Text.PlainText
                         anchors.verticalCenter: parent.verticalCenter
                         width: Math.min(implicitWidth, 220)
                         elide: Text.ElideRight

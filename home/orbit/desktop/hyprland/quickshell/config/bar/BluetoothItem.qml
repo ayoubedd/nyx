@@ -70,6 +70,7 @@ MouseArea {
             spacing: 0
 
             Text {
+                textFormat: Text.PlainText
                 Layout.fillWidth: true
                 text: root.label
                 elide: Text.ElideRight
@@ -80,6 +81,7 @@ MouseArea {
             }
 
             Text {
+                textFormat: Text.PlainText
                 Layout.fillWidth: true
                 text: {
                     if (!root.paired)
@@ -109,6 +111,7 @@ MouseArea {
             }
 
             Text {
+                textFormat: Text.PlainText
                 anchors.verticalCenter: parent.verticalCenter
                 text: `${Math.round(root.battery * 100)}%`
                 font.family: Theme.font
@@ -151,6 +154,7 @@ MouseArea {
 
             Text {
                 id: pairText
+                textFormat: Text.PlainText
                 anchors.centerIn: parent
                 text: root.failed ? "Retry" : "Pair"
                 font.family: Theme.font

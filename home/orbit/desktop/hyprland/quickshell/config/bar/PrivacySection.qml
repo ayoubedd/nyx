@@ -52,6 +52,7 @@ Card {
             spacing: 0
 
             Text {
+                textFormat: Text.PlainText
                 Layout.fillWidth: true
                 text: root.title
                 elide: Text.ElideRight
@@ -62,6 +63,7 @@ Card {
             }
 
             Text {
+                textFormat: Text.PlainText
                 Layout.fillWidth: true
                 text: [root.detail, root.apps.length === 1 ? "1 app" : `${root.apps.length} apps`].filter(s => s).join(" · ")
                 elide: Text.ElideRight
@@ -111,6 +113,7 @@ Card {
             }
 
             Text {
+                textFormat: Text.PlainText
                 Layout.fillWidth: true
                 text: root.appLabel(appRow.modelData)
                 elide: Text.ElideRight

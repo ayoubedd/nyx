@@ -110,6 +110,7 @@ BarButton {
             }
 
             Text {
+                textFormat: Text.PlainText
                 visible: !Networking.wifiEnabled || !root.wifi
                 width: parent.width
                 text: !root.wifi ? "No Wi-Fi adapter" : !Networking.wifiHardwareEnabled ? "Blocked by the hardware switch" : "Wi-Fi is off"
@@ -150,6 +151,7 @@ BarButton {
                         spacing: 0
 
                         Text {
+                            textFormat: Text.PlainText
                             Layout.fillWidth: true
                             text: root.current?.name ?? ""
                             elide: Text.ElideRight
@@ -160,6 +162,7 @@ BarButton {
                         }
 
                         Text {
+                            textFormat: Text.PlainText
                             Layout.fillWidth: true
                             text: root.current?.stateChanging ? "Disconnecting…" : [root.limited ? "No internet" : "Connected", root.signalName(root.current)].join(" · ")
                             elide: Text.ElideRight
@@ -190,6 +193,7 @@ BarButton {
                 width: parent.width
 
                 Text {
+                    textFormat: Text.PlainText
                     Layout.fillWidth: true
                     text: root.current ? "Other networks" : "Networks"
                     font.family: Theme.font

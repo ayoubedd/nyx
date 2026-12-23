@@ -73,6 +73,7 @@ Item {
             }
 
             Text {
+                textFormat: Text.PlainText
                 anchors.verticalCenter: parent.verticalCenter
                 text: root.submap.toUpperCase()
                 font.family: Theme.font
@@ -83,6 +84,7 @@ Item {
             }
 
             Text {
+                textFormat: Text.PlainText
                 visible: root.current.keys !== ""
                 anchors.verticalCenter: parent.verticalCenter
                 text: root.current.keys

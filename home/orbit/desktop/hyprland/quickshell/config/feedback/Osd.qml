@@ -365,6 +365,7 @@ Scope {
                     // Heading (mic, backlight, profile) or the
                     // device name after an output switch (volume, dim).
                     Text {
+                        textFormat: Text.PlainText
                         Layout.fillWidth: true
                         visible: text !== ""
                         text: card.title
@@ -376,6 +377,7 @@ Scope {
                     }
 
                     Text {
+                        textFormat: Text.PlainText
                         Layout.fillWidth: true
                         visible: text !== ""
                         text: card.subtitle
@@ -409,6 +411,7 @@ Scope {
                 }
 
                 Text {
+                    textFormat: Text.PlainText
                     visible: card.value !== ""
                     Layout.preferredWidth: 38
                     horizontalAlignment: Text.AlignRight

@@ -4,6 +4,7 @@ import Quickshell.Widgets
 import Quickshell.Services.Mpris
 import qs.common
 import qs.components
+import qs.services
 
 // Now-playing card for MPRIS players (Spotify, browsers, mpv, ...).
 Rectangle {
@@ -128,7 +129,7 @@ Rectangle {
             Image {
                 id: art
                 anchors.fill: parent
-                source: root.player?.trackArtUrl ?? ""
+                source: Media.artUrl(root.player?.trackArtUrl)
                 fillMode: Image.PreserveAspectCrop
                 asynchronous: true
                 sourceSize.width: 240
@@ -179,6 +180,7 @@ Rectangle {
             }
 
             Text {
+                textFormat: Text.PlainText
                 Layout.fillWidth: true
                 text: [root.player?.trackArtist, root.player?.trackAlbum].filter(s => !!s).join(" — ")
                 elide: Text.ElideRight
@@ -221,6 +223,7 @@ Rectangle {
                 visible: root.length > 0
 
                 Text {
+                    textFormat: Text.PlainText
                     Layout.fillWidth: true
                     text: root.fmt(root.position)
                     font.family: Theme.font
@@ -229,6 +232,7 @@ Rectangle {
                 }
 
                 Text {
+                    textFormat: Text.PlainText
                     text: root.fmt(root.length)
                     font.family: Theme.font
                     font.pixelSize: Theme.fontSize - 3

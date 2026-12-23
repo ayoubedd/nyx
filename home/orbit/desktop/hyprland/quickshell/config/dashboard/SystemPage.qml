@@ -433,6 +433,7 @@ ColumnLayout {
         spacing: 8
 
         Text {
+            textFormat: Text.PlainText
             Layout.fillWidth: true
             Layout.leftMargin: 4
             text: {
@@ -522,6 +523,7 @@ ColumnLayout {
             }
 
             Text {
+                textFormat: Text.PlainText
                 Layout.preferredWidth: 44
                 horizontalAlignment: Text.AlignRight
                 text: `${Math.round(row.proc.cpu * 100)}%`
@@ -535,6 +537,7 @@ ColumnLayout {
             }
 
             Text {
+                textFormat: Text.PlainText
                 Layout.preferredWidth: 60
                 horizontalAlignment: Text.AlignRight
                 text: root.megabytes(row.proc.mem)
@@ -569,6 +572,7 @@ ColumnLayout {
                 }
 
                 Text {
+                    textFormat: Text.PlainText
                     anchors.centerIn: parent
                     text: row.canForce ? "Force quit" : row.endedAt > 0 ? "Ending…" : row.armed ? "End?" : "End"
                     font.family: Theme.font

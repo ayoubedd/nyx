@@ -33,6 +33,7 @@ ColumnLayout {
         Layout.fillWidth: true
 
         Text {
+            textFormat: Text.PlainText
             Layout.fillWidth: true
             text: Qt.formatDate(new Date(root.year, root.month, 1), "MMMM yyyy")
             font.family: Theme.font
@@ -98,6 +99,7 @@ ColumnLayout {
             }
 
             Text {
+                textFormat: Text.PlainText
                 anchors.centerIn: parent
                 text: cell.model.day
                 font.family: Theme.font

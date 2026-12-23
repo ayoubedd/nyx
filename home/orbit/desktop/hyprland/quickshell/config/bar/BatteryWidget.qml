@@ -45,6 +45,7 @@ MouseArea {
         }
 
         Text {
+            textFormat: Text.PlainText
             anchors.verticalCenter: parent.verticalCenter
             text: `${Math.round(Battery.percent * 100)}%`
             font.family: Theme.font
@@ -53,6 +54,7 @@ MouseArea {
         }
 
         Text {
+            textFormat: Text.PlainText
             anchors.verticalCenter: parent.verticalCenter
             visible: text !== ""
             leftPadding: 2
@@ -129,6 +131,7 @@ MouseArea {
                     spacing: 0
 
                     Text {
+                        textFormat: Text.PlainText
                         text: `${Math.round(Battery.percent * 100)}%`
                         font.family: Theme.font
                         font.pixelSize: Theme.fontSize + 5
@@ -137,6 +140,7 @@ MouseArea {
                     }
 
                     Text {
+                        textFormat: Text.PlainText
                         Layout.fillWidth: true
                         text: Battery.status
                         elide: Text.ElideRight
@@ -273,6 +277,7 @@ MouseArea {
                         spacing: 0
 
                         Text {
+                            textFormat: Text.PlainText
                             Layout.fillWidth: true
                             text: root.fullOnce ? "Charging to 100% once" : "Charge to 100% once"
                             elide: Text.ElideRight
@@ -283,6 +288,7 @@ MouseArea {
                         }
 
                         Text {
+                            textFormat: Text.PlainText
                             Layout.fillWidth: true
                             text: root.fullOnce ? "Back to 85% when you unplug" : "For a trip · back to 85% when you unplug"
                             elide: Text.ElideRight
@@ -412,6 +418,7 @@ MouseArea {
                 spacing: 0
 
                 Text {
+                    textFormat: Text.PlainText
                     Layout.fillWidth: true
                     text: profileRow.label
                     elide: Text.ElideRight
@@ -422,6 +429,7 @@ MouseArea {
                 }
 
                 Text {
+                    textFormat: Text.PlainText
                     Layout.fillWidth: true
                     text: profileRow.detail
                     elide: Text.ElideRight

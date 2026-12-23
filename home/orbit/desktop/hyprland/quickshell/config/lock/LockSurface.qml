@@ -120,6 +120,7 @@ Item {
         spacing: -8
 
         Text {
+            textFormat: Text.PlainText
             anchors.horizontalCenter: parent.horizontalCenter
             text: Qt.formatDateTime(clock.date, "dddd, d MMMM")
             font.family: Theme.font
@@ -129,6 +130,7 @@ Item {
         }
 
         Text {
+            textFormat: Text.PlainText
             anchors.horizontalCenter: parent.horizontalCenter
             text: Qt.formatDateTime(clock.date, "HH:mm")
             font.family: Theme.font
@@ -162,6 +164,7 @@ Item {
             }
 
             Text {
+                textFormat: Text.PlainText
                 anchors.centerIn: parent
                 visible: face.status !== Image.Ready
                 text: (root.fullName || root.user || "?").charAt(0).toUpperCase()
@@ -183,6 +186,7 @@ Item {
         }
 
         Text {
+            textFormat: Text.PlainText
             anchors.horizontalCenter: parent.horizontalCenter
             text: root.fullName || root.user
             font.family: Theme.font
@@ -349,6 +353,7 @@ Item {
             }
 
             Text {
+                textFormat: Text.PlainText
                 anchors.verticalCenter: parent.verticalCenter
                 text: {
                     const c = root.context;
@@ -387,6 +392,7 @@ Item {
         }
 
         Text {
+            textFormat: Text.PlainText
             anchors.verticalCenter: parent.verticalCenter
             text: `${Math.round(Battery.percent * 100)}%` + (Battery.shortEstimate ? `  ·  ${Battery.shortEstimate}` : "")
             font.family: Theme.font

@@ -113,6 +113,7 @@ Item {
                 }
 
                 Text {
+                    textFormat: Text.PlainText
                     anchors.centerIn: parent
                     // `?? ""`: while switching views the grid can briefly get
                     // the other view's rows (no `char`).
@@ -133,6 +134,7 @@ Item {
             visible: !!root.selectedEmoji
 
             Text {
+                textFormat: Text.PlainText
                 text: root.selectedEmoji?.char ?? ""
                 font.family: "Noto Color Emoji"
                 font.pixelSize: 24
@@ -143,6 +145,7 @@ Item {
                 spacing: 0
 
                 Text {
+                    textFormat: Text.PlainText
                     Layout.fillWidth: true
                     text: {
                         const n = root.selectedEmoji?.name ?? "";
@@ -156,6 +159,7 @@ Item {
                 }
 
                 Text {
+                    textFormat: Text.PlainText
                     Layout.fillWidth: true
                     text: {
                         const e = root.selectedEmoji;

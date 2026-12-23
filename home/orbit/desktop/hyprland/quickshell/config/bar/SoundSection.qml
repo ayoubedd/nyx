@@ -44,6 +44,7 @@ Column {
             spacing: 8
 
             Text {
+                textFormat: Text.PlainText
                 Layout.fillWidth: true
                 text: root.node ? Audio.deviceName(root.node) : root.isInput ? "No microphone" : "No output device"
                 elide: Text.ElideRight
@@ -108,6 +109,7 @@ Column {
                     }
 
                     Text {
+                        textFormat: Text.PlainText
                         Layout.fillWidth: true
                         text: Audio.deviceName(option.modelData)
                         elide: Text.ElideRight
@@ -173,6 +175,7 @@ Column {
         }
 
         Text {
+            textFormat: Text.PlainText
             Layout.preferredWidth: Math.ceil(labelMetrics.advanceWidth) + 2
             horizontalAlignment: Text.AlignRight
             text: `${Math.round(root.volume * 100)}%`

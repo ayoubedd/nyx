@@ -20,6 +20,7 @@ Item {
         anchors.rightMargin: 10
 
         Text {
+            textFormat: Text.PlainText
             Layout.fillWidth: true
             text: root.title
             font.family: Theme.font

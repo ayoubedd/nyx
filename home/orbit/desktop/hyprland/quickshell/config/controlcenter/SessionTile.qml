@@ -57,6 +57,7 @@ Tile {
             color: Theme.accent
 
             Text {
+                textFormat: Text.PlainText
                 anchors.centerIn: parent
                 text: root.displayName.charAt(0)
                 font.family: Theme.font
@@ -71,6 +72,7 @@ Tile {
             spacing: 0
 
             Text {
+                textFormat: Text.PlainText
                 Layout.fillWidth: true
                 text: root.displayName
                 elide: Text.ElideRight
@@ -81,6 +83,7 @@ Tile {
             }
 
             Text {
+                textFormat: Text.PlainText
                 Layout.fillWidth: true
                 text: root.uptime > 0 ? `Up ${root.uptimeText(root.uptime)}` : ""
                 elide: Text.ElideRight

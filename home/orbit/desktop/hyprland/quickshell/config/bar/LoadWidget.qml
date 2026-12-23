@@ -73,6 +73,7 @@ MouseArea {
         }
 
         Text {
+            textFormat: Text.PlainText
             anchors.verticalCenter: parent.verticalCenter
             text: `${reading.label} ${Math.round(reading.value * 100)}%`
             font.family: Theme.font

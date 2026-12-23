@@ -117,6 +117,7 @@ Scope {
                 }
 
                 Text {
+                    textFormat: Text.PlainText
                     Layout.fillWidth: true
                     horizontalAlignment: Text.AlignHCenter
                     text: root.flow?.message ?? ""
@@ -127,6 +128,7 @@ Scope {
                 }
 
                 Text {
+                    textFormat: Text.PlainText
                     Layout.fillWidth: true
                     horizontalAlignment: Text.AlignHCenter
                     visible: text !== ""
@@ -194,6 +196,7 @@ Scope {
                         Keys.onEscapePressed: root.cancel()
 
                         Text {
+                            textFormat: Text.PlainText
                             anchors.verticalCenter: parent.verticalCenter
                             visible: !input.text
                             text: (root.flow?.inputPrompt ?? "").replace(/:\s*$/, "") || "Password"
@@ -205,6 +208,7 @@ Scope {
 
                 // Info / error from PAM (e.g. "Please touch the device", "Sorry, try again").
                 Text {
+                    textFormat: Text.PlainText
                     Layout.fillWidth: true
                     horizontalAlignment: Text.AlignHCenter
                     visible: text !== ""

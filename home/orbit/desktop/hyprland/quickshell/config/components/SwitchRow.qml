@@ -27,6 +27,7 @@ RowLayout {
         spacing: 0
 
         Text {
+            textFormat: Text.PlainText
             Layout.fillWidth: true
             text: root.label
             elide: Text.ElideRight
@@ -36,6 +37,7 @@ RowLayout {
         }
 
         Text {
+            textFormat: Text.PlainText
             Layout.fillWidth: true
             visible: text !== ""
             text: root.detail

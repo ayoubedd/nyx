@@ -61,6 +61,7 @@ MouseArea {
         }
 
         Text {
+            textFormat: Text.PlainText
             anchors.verticalCenter: parent.verticalCenter
             text: root.item?.text ?? ""
             font.family: Theme.font

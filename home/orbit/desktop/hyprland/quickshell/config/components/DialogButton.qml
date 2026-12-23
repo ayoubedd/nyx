@@ -28,6 +28,7 @@ MouseArea {
 
     Text {
         id: label
+        textFormat: Text.PlainText
         anchors.centerIn: parent
         text: root.text
         font.family: Theme.font

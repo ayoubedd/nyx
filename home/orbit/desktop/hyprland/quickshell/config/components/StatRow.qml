@@ -38,6 +38,7 @@ Rectangle {
                 Layout.fillWidth: true
 
                 Text {
+                    textFormat: Text.PlainText
                     Layout.fillWidth: true
                     Layout.minimumWidth: 0
                     text: root.label
@@ -48,6 +49,7 @@ Rectangle {
                 }
 
                 Text {
+                    textFormat: Text.PlainText
                     text: root.value
                     font.family: Theme.font
                     font.pixelSize: Theme.fontSize - 1

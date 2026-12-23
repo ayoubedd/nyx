@@ -159,6 +159,7 @@ Item {
                     height: 28
 
                     Text {
+                        textFormat: Text.PlainText
                         Layout.fillWidth: true
                         Layout.leftMargin: 4
                         text: root.live.appName

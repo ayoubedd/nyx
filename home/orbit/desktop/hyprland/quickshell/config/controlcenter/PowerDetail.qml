@@ -114,6 +114,7 @@ ColumnLayout {
                 spacing: 1
 
                 Text {
+                    textFormat: Text.PlainText
                     text: root.pending ? `${root.pending.label}?` : ""
                     font.family: Theme.font
                     font.pixelSize: Theme.fontSize + 1
@@ -122,6 +123,7 @@ ColumnLayout {
                 }
 
                 Text {
+                    textFormat: Text.PlainText
                     Layout.fillWidth: true
                     wrapMode: Text.WordWrap
                     text: root.windowCount > 0 ? `${root.windowCount} open ${root.windowCount === 1 ? "window" : "windows"} will be closed. Save your work first.` : "No windows are open."
@@ -237,6 +239,7 @@ ColumnLayout {
                 spacing: 0
 
                 Text {
+                    textFormat: Text.PlainText
                     Layout.fillWidth: true
                     text: row.action.label
                     elide: Text.ElideRight
@@ -247,6 +250,7 @@ ColumnLayout {
                 }
 
                 Text {
+                    textFormat: Text.PlainText
                     Layout.fillWidth: true
                     text: row.action.detail
                     elide: Text.ElideRight
@@ -285,6 +289,7 @@ ColumnLayout {
 
         Text {
             id: label
+            textFormat: Text.PlainText
             anchors.centerIn: parent
             text: button.text
             font.family: Theme.font

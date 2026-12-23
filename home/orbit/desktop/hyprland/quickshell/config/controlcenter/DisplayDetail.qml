@@ -140,6 +140,7 @@ ColumnLayout {
                 }
 
                 Text {
+                    textFormat: Text.PlainText
                     text: `Reverting in ${root.countdown} s`
                     font.family: Theme.font
                     font.pixelSize: Theme.fontSize - 3
@@ -201,6 +202,7 @@ ColumnLayout {
                     spacing: 0
 
                     Text {
+                        textFormat: Text.PlainText
                         Layout.fillWidth: true
                         text: mon.m.description || mon.m.name
                         elide: Text.ElideRight
@@ -211,6 +213,7 @@ ColumnLayout {
                     }
 
                     Text {
+                        textFormat: Text.PlainText
                         Layout.fillWidth: true
                         text: `${mon.m.name} · ${mon.m.width}×${mon.m.height} · ${mon.m.refreshRate.toFixed(2)} Hz · scale ${mon.m.scale}`
                         elide: Text.ElideRight
@@ -257,6 +260,7 @@ ColumnLayout {
 
                         Text {
                             id: chipText
+                            textFormat: Text.PlainText
                             anchors.centerIn: parent
                             text: `${chip.modelData}×`
                             font.family: Theme.font
@@ -297,6 +301,7 @@ ColumnLayout {
                     }
 
                     Text {
+                        textFormat: Text.PlainText
                         text: `${mon.m.width}×${mon.m.height} @ ${Math.round(mon.m.refreshRate)} Hz`
                         font.family: Theme.font
                         font.pixelSize: Theme.fontSize - 2
@@ -343,6 +348,7 @@ ColumnLayout {
                         anchors.rightMargin: 8
 
                         Text {
+                            textFormat: Text.PlainText
                             Layout.fillWidth: true
                             text: `${modeRow.modelData.w} × ${modeRow.modelData.h}`
                             font.family: Theme.font
@@ -352,6 +358,7 @@ ColumnLayout {
                         }
 
                         Text {
+                            textFormat: Text.PlainText
                             text: `${modeRow.modelData.hz.toFixed(2)} Hz`
                             font.family: Theme.font
                             font.pixelSize: Theme.fontSize - 2

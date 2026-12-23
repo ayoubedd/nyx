@@ -182,6 +182,7 @@ ColumnLayout {
 
     // ---- paired devices ----
     Text {
+        textFormat: Text.PlainText
         visible: root.btOn
         Layout.leftMargin: 4
         text: root.paired.length ? `My devices (${root.paired.length})` : "My devices"
@@ -235,6 +236,7 @@ ColumnLayout {
                     spacing: 0
 
                     Text {
+                        textFormat: Text.PlainText
                         Layout.fillWidth: true
                         text: root.name(devTile.d)
                         elide: Text.ElideRight
@@ -245,6 +247,7 @@ ColumnLayout {
                     }
 
                     Text {
+                        textFormat: Text.PlainText
                         Layout.fillWidth: true
                         text: {
                             const parts = [devTile.busy ? (devTile.d.connected ? "Disconnecting…" : "Connecting…") : devTile.d.connected ? "Connected" : "Not connected"];
@@ -289,6 +292,7 @@ ColumnLayout {
                 width: parent.width
 
                 Text {
+                    textFormat: Text.PlainText
                     Layout.fillWidth: true
                     text: devTile.d.address
                     font.family: "monospace"
@@ -311,6 +315,7 @@ ColumnLayout {
         Layout.leftMargin: 4
 
         Text {
+            textFormat: Text.PlainText
             Layout.fillWidth: true
             text: root.unnamedCount > 0 ? `Pair a new device · ${root.unnamedCount} unnamed nearby` : "Pair a new device"
             elide: Text.ElideRight
@@ -356,6 +361,7 @@ ColumnLayout {
                 }
 
                 Text {
+                    textFormat: Text.PlainText
                     anchors.verticalCenter: parent.verticalCenter
                     text: root.scanning ? "Stop" : "Scan"
                     font.family: Theme.font
@@ -373,6 +379,7 @@ ColumnLayout {
         spacing: 4
 
         Text {
+            textFormat: Text.PlainText
             visible: root.nearby.length === 0
             width: parent.width
             wrapMode: Text.WordWrap

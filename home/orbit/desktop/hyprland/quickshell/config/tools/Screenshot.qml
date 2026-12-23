@@ -147,6 +147,12 @@ Scope {
         notify() {
             notify-send -a Screenshot -u low -i "$1" -- "$2" "$3"
         }
+        # Text read from the screen (OCR, QR codes, a path) is shown as text:
+        # the notification body is markup, where it could draw a link whose
+        # label differs from its target.
+        esc() {
+            sed -e 's/&/\\&amp;/g' -e 's/</\\&lt;/g' -e 's/>/\\&gt;/g'
+        }
         case "$action" in
             copy)
                 wl-copy -t image/png < "$out"
@@ -155,7 +161,7 @@ Scope {
                 mkdir -p "$(dirname "$dest")"
                 cp "$out" "$dest"
                 wl-copy -t image/png < "$dest"
-                notify "$dest" "Screenshot saved" "$shown (also copied)" ;;
+                notify "$dest" "Screenshot saved" "$(printf '%s' "$shown" | esc) (also copied)" ;;
             edit)
                 mkdir -p "$(dirname "$dest")"
                 satty --filename "$out" --output-filename "$dest" \
@@ -168,7 +174,7 @@ Scope {
                 rm -f "$out.ocr.png"
                 if [ -n "$(printf '%s' "$text" | tr -d '[:space:]')" ]; then
                     printf '%s' "$text" | wl-copy
-                    notify "$out" "Text copied" "$(printf '%s' "$text" | tr '\\n' ' ' | cut -c1-140)"
+                    notify "$out" "Text copied" "$(printf '%s' "$text" | tr '\\n' ' ' | cut -c1-140 | esc)"
                 else
                     notify "$out" "No text found" "Try selecting a tighter area around the text."
                 fi ;;
@@ -183,10 +189,10 @@ Scope {
                 case "$first" in
                     http://*|https://*)
                         # A link: offer to open it.
-                        choice=$(notify-send -a Screenshot -i "$out" -A open=Open --wait "QR code copied" "$first")
+                        choice=$(notify-send -a Screenshot -i "$out" -A open=Open --wait -- "QR code copied" "$(printf '%s' "$first" | esc)")
                         [ "$choice" = open ] && xdg-open "$first" ;;
                     *)
-                        notify "$out" "QR code copied" "$(printf '%s' "$codes" | tr '\\n' ' ' | cut -c1-140)" ;;
+                        notify "$out" "QR code copied" "$(printf '%s' "$codes" | tr '\\n' ' ' | cut -c1-140 | esc)" ;;
                 esac ;;
         esac
     `
@@ -380,6 +386,7 @@ Scope {
 
                         Text {
                             id: sizeText
+                            textFormat: Text.PlainText
                             anchors.centerIn: parent
                             text: win.shown ? `${Math.round(win.shown.w)} × ${Math.round(win.shown.h)}` : ""
                             font.family: Theme.font
@@ -538,6 +545,7 @@ Scope {
 
                     // Hint until something is selected, then the actions.
                     Text {
+                        textFormat: Text.PlainText
                         visible: !root.selection
                         Layout.leftMargin: 6
                         Layout.rightMargin: 10

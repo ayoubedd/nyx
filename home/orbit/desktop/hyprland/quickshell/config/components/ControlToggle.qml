@@ -63,6 +63,7 @@ MouseArea {
             Layout.alignment: Qt.AlignVCenter
 
             Text {
+                textFormat: Text.PlainText
                 width: parent.width
                 text: root.title
                 elide: Text.ElideRight
@@ -73,6 +74,7 @@ MouseArea {
             }
 
             Text {
+                textFormat: Text.PlainText
                 width: parent.width
                 visible: text !== ""
                 text: root.subtitle
