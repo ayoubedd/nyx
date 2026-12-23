@@ -43,7 +43,10 @@ Item {
         if (!entry)
             return;
         if (entry.isImage) {
-            imageDecoder.target = Clipboard.imagePath(entry);
+            const target = Clipboard.imagePath(entry);
+            if (!target)
+                return;
+            imageDecoder.target = target;
             imageDecoder.running = true;
         } else {
             textDecoder.running = true;

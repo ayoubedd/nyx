@@ -34,11 +34,15 @@ Singleton {
             if (tab < 0)
                 continue;
             const preview = line.slice(tab + 1);
-            // "[[ binary data 1.2 MiB png 1920x1080 ]]"
-            const img = preview.match(/^\[\[ binary data (.+?) (png|jpe?g|gif|bmp|webp|tiff?|svg\S*) ?(\d+x\d+)? ?\]\]$/i);
+            const id = line.slice(0, tab);
+            // "[[ binary data 1.2 MiB png 1920x1080 ]]". cliphist prints a
+            // text entry as its own text, so copied text can imitate this
+            // line: the type must be one of imageExts and the id a number,
+            // because both end up in a file name (imagePath).
+            const img = /^\d+$/.test(id) ? preview.match(/^\[\[ binary data (.+?) (png|jpe?g|gif|bmp|webp|tiff?|svg(?:\+xml)?) ?(\d+x\d+)? ?\]\]$/i) : null;
             out.push({
                 line: line,
-                id: line.slice(0, tab),
+                id: id,
                 preview: preview,
                 isImage: !!img,
                 imageType: img ? img[2].toLowerCase() : "",
@@ -87,10 +91,29 @@ Singleton {
     }
 
     // Decoded image file for an entry (written on demand by ClipboardPreview
-    // and the list thumbnails).
+    // and the list thumbnails). Always a direct child of cacheDir: the name
+    // is built from a numeric id and a fixed extension only, never from
+    // entry text. "" when the entry has no such id.
     function imagePath(entry) {
-        return `${cacheDir}/${entry.id}.${entry.imageType === "jpeg" ? "jpg" : entry.imageType || "png"}`;
+        const id = String(entry?.id ?? "");
+        if (!/^\d+$/.test(id))
+            return "";
+        return `${cacheDir}/${id}.${root.imageExts[entry.imageType] ?? "png"}`;
     }
+
+    // File extension for each image type that parse() accepts.
+    readonly property var imageExts: ({
+            "png": "png",
+            "jpg": "jpg",
+            "jpeg": "jpg",
+            "gif": "gif",
+            "bmp": "bmp",
+            "webp": "webp",
+            "tif": "tiff",
+            "tiff": "tiff",
+            "svg": "svg",
+            "svg+xml": "svg"
+        })
 
     // ---- list thumbnails --------------------------------------------------
     // Rows ask for their image (requestThumb) when they're created, so only
@@ -100,6 +123,8 @@ Singleton {
 
     function requestThumb(entry) {
         if (!entry?.isImage || thumbs[entry.id] || thumbQueue.some(e => e.id === entry.id))
+            return;
+        if (!imagePath(entry))
             return;
         thumbQueue = [...thumbQueue, entry];
         nextThumb();
