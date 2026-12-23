@@ -109,7 +109,8 @@ hl.bind(
 )
 -- Toggles: no `repeating`, or holding the key flips mute on and off.
 hl.bind("XF86AudioMute", exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), { locked = true })
-hl.bind("XF86AudioMicMute", exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"), { locked = true })
+-- Not on the lock screen: a passer-by could unmute the microphone.
+hl.bind("XF86AudioMicMute", exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"))
 -- Linear 5% steps of the full range (no -e exponent curve), so steps are even
 -- and match the percentage shown by the OSD / control center slider.
 -- -n5 is a raw floor (brightnessctl ignores "%" there): ~1% of the x1's 504 max,
