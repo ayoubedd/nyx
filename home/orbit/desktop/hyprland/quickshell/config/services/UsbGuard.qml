@@ -23,13 +23,27 @@ Singleton {
 
     // ---- actions ---------------------------------------------------------
 
+    // Allows device number $1 only if the daemon still lists that number as
+    // blocked with the same vendor:product ($2) and port ($3): the number on
+    // a card can be stale (daemon restart, replug). $4 is "-p" or "".
+    readonly property string allowScript: `
+        line=$(usbguard list-devices --blocked | grep -E "^$1: [a-z]+ id $2 ") || exit 3
+        case $line in *" via-port \\"$3\\" "*) ;; *) exit 3 ;; esac
+        exec usbguard allow-device $4 "$1"`
+
+    function allow(dev, flag) {
+        if (!/^\d+$/.test(dev.id) || !/^[0-9a-f]{4}$/.test(dev.vid) || !/^[0-9a-f]{4}$/.test(dev.pid) || !/^[a-z0-9.-]+$/i.test(dev.port))
+            return;
+        run(["sh", "-c", allowScript, "sh", dev.id, `${dev.vid}:${dev.pid}`, dev.port, flag]);
+    }
+
     function allowOnce(dev) {
-        run(["usbguard", "allow-device", dev.id]);
+        allow(dev, "");
     }
 
     // Appends a rule for this exact device (with its hash) to the rules file.
     function allowAlways(dev) {
-        run(["usbguard", "allow-device", "-p", dev.id]);
+        allow(dev, "-p");
     }
 
     // Leave it blocked (and stop asking until it is plugged in again).
@@ -109,6 +123,23 @@ Singleton {
         return out;
     }
 
+    // The attributes of a usbguard rule, read in order from the start:
+    // `serial "" name "..." via-port "3-1" with-interface { 03:01:01 }`
+    // -> { serial: "", name: "...", "with-interface": " 03:01:01 " }.
+    // Each value is a quoted string, a { set } or a bare word, so text
+    // inside a quoted string (a name or serial that the device chose) is
+    // never read as another attribute. The first value of a key is kept.
+    function attrs(text) {
+        const out = {};
+        const re = /\s*([a-z-]+)\s+(?:"((?:[^"\\]|\\.)*)"|\{([^}]*)\}|([^\s"{}]+))/iy;
+        let m;
+        while ((m = re.exec(text)) !== null) {
+            if (!(m[1] in out))
+                out[m[1]] = m[2] ?? m[3] ?? m[4];
+        }
+        return out;
+    }
+
     // `id 1050:0407 serial "" name "..." hash "..." via-port "3-1"
     //  with-interface { 03:01:01 03:00:00 } with-connect-type "hotplug"`
     function parse(text) {
@@ -119,17 +150,20 @@ Singleton {
                 continue;
             const vendor = raw.slice(0, tab).trim();
             const line = raw.slice(tab + 1);
-            const m = line.match(/^(\d+):\s+\w+\s+id\s+([0-9a-f]{4}):([0-9a-f]{4})/i);
+            const m = line.match(/^(\d+):\s+\w+\s+id\s+([0-9a-f]{4}):([0-9a-f]{4})\b/i);
             if (!m)
                 continue;
-            const str = key => ((line.match(new RegExp(`${key} "((?:[^"\\\\]|\\\\.)*)"`)) ?? [])[1] ?? "").replace(/\\(.)/g, "$1");
-            const ifm = line.match(/with-interface\s+(\{[^}]*\}|\S+)/);
-            const interfaces = ifm ? ifm[1].replace(/[{}]/g, " ").trim().split(/\s+/).filter(s => s) : [];
+            const a = attrs(line.slice(m[0].length));
+            const str = key => (a[key] ?? "").replace(/\\(.)/g, "$1");
+            const interfaces = (a["with-interface"] ?? "").trim().split(/\s+/).filter(s => /^[0-9a-f*]{2}:[0-9a-f*]{2}:[0-9a-f*]{2}$/i.test(s)).map(s => s.toLowerCase());
             const k = kinds(interfaces);
-            const canType = k.includes("Keyboard") || interfaces.some(i => i.startsWith("03:00:"));
-            // A keyboard that is also storage / network / vendor-specific is
-            // the classic BadUSB disguise (a "flash drive" that types).
-            const suspicious = k.includes("Keyboard") && k.some(x => ["Storage", "Network/modem", "Vendor specific", "Wireless"].includes(x));
+            // Any HID interface can send keystrokes: the kernel takes the
+            // keys from the report descriptor, whatever protocol (keyboard,
+            // mouse, none) the interface declares.
+            const canType = interfaces.some(i => i.startsWith("03:"));
+            // HID that is also storage / network / vendor-specific is the
+            // classic BadUSB disguise (a "flash drive" that types).
+            const suspicious = canType && k.some(x => ["Storage", "Network/modem", "Vendor specific", "Wireless"].includes(x));
             out.push({
                 id: m[1],
                 vid: m[2].toLowerCase(),
@@ -168,7 +202,9 @@ Singleton {
                     [ -r "$d/idVendor" ] || continue
                     [ "$(<"$d/idVendor")" = "$vid" ] && [ "$(<"$d/idProduct")" = "$pid" ] || continue
                     [ "$(<"$d/authorized")" = 0 ] || continue
-                    vendor=$(cat "$d/manufacturer" 2>/dev/null)
+                    # The device chose this string: without its control
+                    # characters it cannot add a tab or a line to the output.
+                    vendor=$(tr -d '[:cntrl:]' < "$d/manufacturer" 2>/dev/null)
                     break
                 done
                 printf '%s\\t%s\\n' "$vendor" "$line"
@@ -193,7 +229,13 @@ Singleton {
         stdout: SplitParser {
             onRead: debounce.restart()
         }
-        onExited: retry.restart() // daemon down / restarted
+        // Daemon down / restarted: it numbers the devices again, so the
+        // numbers of the cards on screen may now name other devices.
+        onExited: {
+            root.blocked = [];
+            root.dismissed = [];
+            retry.restart();
+        }
     }
 
     Timer {

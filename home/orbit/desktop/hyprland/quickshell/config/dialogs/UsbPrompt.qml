@@ -197,7 +197,7 @@ PanelWindow {
                             Text {
                                 Layout.fillWidth: true
                                 wrapMode: Text.WordWrap
-                                text: card.dev.suspicious ? "This device is a keyboard and also storage/network. That's how \"BadUSB\" sticks disguise themselves to type commands. Keep it blocked unless you know exactly what it is." : "This device can type keystrokes. Only allow it if you just plugged in a keyboard, mouse receiver or security key."
+                                text: card.dev.suspicious ? "This device can type and is also storage/network. That's how \"BadUSB\" sticks disguise themselves to type commands. Keep it blocked unless you know exactly what it is." : "This device can type keystrokes. Only allow it if you just plugged in a keyboard, mouse receiver or security key."
                                 font.family: Theme.font
                                 font.pixelSize: Theme.fontSize - 2
                                 color: Theme.foreground
