@@ -2,9 +2,14 @@
 address = "8.8.8.8:853"
 protocol = "dot"
 
+# Plain UDP, so it must only ever leave through the homelab WireGuard tunnel.
+# local-address is the tunnel's own address (hosts/x1/net/default.nix): with
+# the tunnel down nothing holds it, the bind fails, and the query gets
+# SERVFAIL instead of going to 10.1.2.2 on whatever network the laptop is on.
 [resolvers.homelab]
 address = "10.1.2.2:53"
 protocol = "udp"
+local-address = "10.100.0.3"
 
 # ----------------- Privacy Focused ------------------
 
