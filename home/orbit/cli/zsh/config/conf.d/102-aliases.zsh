@@ -11,7 +11,7 @@ alias d='dirs -v'
 for index ({1..9}) alias "$index"="cd +${index}"; unset index
 
 # to check if vpn works
-alias myip="curl icanhazip.com"
+alias myip="curl -fsS https://icanhazip.com"
 
 # Sanity flags
 alias cp="cp -ri"
