@@ -205,7 +205,7 @@ Singleton {
         // Every other proton-* connection down first, then this one up.
         connector.command = ["sh", "-c", `
             target=$1
-            nmcli -t -f NAME connection show --active | grep '^proton-' | while read -r c; do
+            nmcli -t -f TYPE,NAME connection show --active | sed -n 's/^wireguard:\\(proton-[a-z0-9]*\\)$/\\1/p' | while read -r c; do
                 [ "$c" = "$target" ] || nmcli connection down id "$c" >/dev/null
             done
             nmcli --wait 25 connection up id "$target" 2>&1 >/dev/null
@@ -222,7 +222,7 @@ Singleton {
         userDisconnect = true;
         pending = "";
         pendingGuard.stop();
-        Quickshell.execDetached(["sh", "-c", "nmcli -t -f NAME connection show --active | grep '^proton-' | while read -r c; do nmcli connection down id \"$c\"; done"]);
+        Quickshell.execDetached(["sh", "-c", "nmcli -t -f TYPE,NAME connection show --active | sed -n 's/^wireguard:\\(proton-[a-z0-9]*\\)$/\\1/p' | while read -r c; do nmcli connection down id \"$c\"; done"]);
     }
 
     // On: the last used server (or the first one).
@@ -265,6 +265,26 @@ Singleton {
     }
 
     // ---- NetworkManager state ----
+    // The active Proton tunnel in `nmcli -t -f NAME,TYPE,STATE`: { name, state }.
+    // Only a WireGuard connection named proton-<a configured server>. Any
+    // network can pick its own name: a Wi-Fi called "proton-x" gets a
+    // connection of that name, and must not count as the VPN (or be taken
+    // down by disconnect()). nmcli -t writes ":" inside a value as "\\:".
+    function activeFrom(text) {
+        for (const l of text.split("\n")) {
+            const m = /^proton-([a-z0-9]+):wireguard:([a-z]+)$/.exec(l);
+            if (m && server(m[1]))
+                return {
+                    name: m[1],
+                    state: m[2]
+                };
+        }
+        return {
+            name: "",
+            state: ""
+        };
+    }
+
     function check() {
         if (reader.running)
             again = true;
@@ -275,13 +295,12 @@ Singleton {
 
     Process {
         id: reader
-        command: ["nmcli", "-t", "-f", "NAME,STATE", "connection", "show", "--active"]
+        command: ["nmcli", "-t", "-f", "NAME,TYPE,STATE", "connection", "show", "--active"]
         stdout: StdioCollector {
             onStreamFinished: {
-                const line = text.split("\n").find(l => l.startsWith("proton-"));
-                const [id, state] = line ? line.split(":") : ["", ""];
-                root.activeName = id ? id.slice("proton-".length) : "";
-                root.nmState = state ?? "";
+                const active = root.activeFrom(text);
+                root.activeName = active.name;
+                root.nmState = active.state;
                 if (root.pending && root.activeName === root.pending && root.nmState === "activated" && !connector.running) {
                     pendingGuard.stop();
                     root.pending = "";
