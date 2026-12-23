@@ -47,6 +47,14 @@ while IFS= read -r f; do
     echo "skipped $(basename "$f"): missing label / PublicKey / Endpoint / PrivateKey" >&2
     continue
   fi
+  # These values are pasted between quotes into Nix source (and the key into
+  # YAML), which the next rebuild evaluates: a quote in one would add code.
+  # Only the shapes Proton uses pass.
+  b64='^[A-Za-z0-9+/]{43}=$'
+  if [[ ! $label =~ ^[A-Z0-9#-]+$ || ! $pub =~ $b64 || ! $key =~ $b64 || ! $ep =~ ^[0-9]{1,3}(\.[0-9]{1,3}){3}:[0-9]{1,5}$ ]]; then
+    echo "skipped $(basename "$f"): unexpected characters in label / PublicKey / Endpoint / PrivateKey" >&2
+    continue
+  fi
 
   cc=${label%%[-#]*}
   num=${label##*#}
