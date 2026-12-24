@@ -5,7 +5,7 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Services.UPower
 
-// tuned power profiles (hosts/x1/power.nix), shared by the battery menu,
+// tuned power profiles (hosts/x1/power/tuned.nix), shared by the battery menu,
 // the dashboard Power tab and the launcher.
 //
 // "Automatic" = the profile x1-power-profile picks for the power source

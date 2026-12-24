@@ -233,7 +233,7 @@ MouseArea {
                 }
             }
 
-            // Charge to 100% once (hosts/x1/power.nix: x1-charge-full /
+            // Charge to 100% once (hosts/x1/power/charge.nix: x1-charge-full /
             // x1-charge-limit units, allowed by a polkit rule). The limit
             // comes back on its own at the next unplug.
             MouseArea {

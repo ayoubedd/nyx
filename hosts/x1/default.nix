@@ -12,7 +12,7 @@
 
     ./hardware.nix
     ./misc.nix
-    ./power.nix
+    ./power
     ./security.nix
     ./sops.nix
     ./disk.nix

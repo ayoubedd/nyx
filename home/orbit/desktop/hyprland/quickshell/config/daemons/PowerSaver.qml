@@ -9,7 +9,7 @@ import qs.services
 //   - Hyprland animations off
 //   - lighter blur (2 passes instead of 4) on the translucent overlays
 // (The system-wide tuned profile is switched by x1-power-profile,
-// hosts/x1/power.nix.)
+// hosts/x1/power/tuned.nix.)
 //
 // Applied at startup, on every AC change, and again after Hyprland reloads
 // its config (a reload resets options set at runtime).
