@@ -1,7 +1,6 @@
 { pkgs, ... }:
 {
   services = {
-    devmon.enable = true;
     gnome.gnome-keyring.enable = true;
     libinput.enable = true;
     # The only OOM killer (no swap on this system, so act on free RAM before

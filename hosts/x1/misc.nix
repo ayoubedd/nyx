@@ -1,6 +1,5 @@
-{ pkgs, lib, ... }:
+{ pkgs, ... }:
 {
-  services.devmon.enable = lib.mkForce false;
   # services.fwupd.enable = true;
 
   # console = {
@@ -13,12 +12,11 @@
   # Login screen: greetd + quickshell greeter (falls back to tuigreet),
   # see ../../profiles/nixos/apps/quickshell_greeter.nix (imported in ./default.nix).
 
-  # Wi-Fi is handled by the quickshell bar. programs.nm-applet (shared
-  # profiles/nixos/common/networking.nix) runs nm-applet as a systemd user service,
-  # which the autostart override can't hide, so turn it off here. Keep the
-  # package for nm-connection-editor ("Network settings" in the bar); its XDG
-  # autostart entry is hidden by the home-manager quickshell module.
-  programs.nm-applet.enable = lib.mkForce false;
+  # Wi-Fi is handled by the quickshell bar, so no programs.nm-applet (it runs
+  # nm-applet as a systemd user service, which the autostart override can't
+  # hide). Only the package, for nm-connection-editor ("Network settings" in
+  # the bar); its XDG autostart entry is hidden by the home-manager quickshell
+  # module.
   environment.systemPackages = [ pkgs.networkmanagerapplet ];
 
   boot.binfmt.registrations.appimage = {
