@@ -27,6 +27,15 @@ MouseArea {
         showTab(0);
     }
 
+    // qs -c nyx ipc call bar toggle dashboard
+    Connections {
+        target: Ui
+        function onMenuRequested(name, screen) {
+            if (name === "dashboard" && (root.QsWindow.window?.screen?.name ?? "") === screen)
+                dashboard.toggle();
+        }
+    }
+
     SystemClock {
         id: clock
         precision: SystemClock.Minutes
