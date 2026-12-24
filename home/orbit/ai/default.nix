@@ -5,5 +5,5 @@
     # ./codex.nix
   ];
 
-  home.packages = with pkgs; [ herdr ];
+  home.packages = with pkgs; [ herdr-desktop ];
 }
